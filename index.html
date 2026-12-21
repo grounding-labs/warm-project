@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf6">
+  <meta name="color-scheme" content="light dark">
+  <title>WARM — Learning Which Experiences to Reuse in World Action Models</title>
+  <meta name="description" content="Watch WARM use the history of a task to choose past actions, predict their effects and decide how much to reuse. Real robot demos, an interactive method walkthrough and results.">
+  <meta property="og:title" content="WARM — Learning Which Experiences to Reuse in World Action Models">
+  <meta property="og:description" content="How does a robot know which plate to return a banana to? See WARM in action.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zzzzzzhhmm.github.io/warm-project/assets/images/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./sections.css">
+  <script defer src="./app.js"></script>
+  <script defer src="./method.js"></script>
+  <script defer src="./results.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
+    <defs>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5c0-1.2 1.3-1.9 2.3-1.3l12 7.5a1.5 1.5 0 0 1 0 2.6l-12 7.5A1.5 1.5 0 0 1 6 19.5z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m16 10 5-3q1-.6 1 .7v8.6q0 1.3-1 .7l-5-3"/></symbol>
+      <symbol id="focus" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9.3 9.3 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M5 6v5h5M5 11a7.6 7.6 0 1 1 1.6 6"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#demos">Skip to demonstrations</a>
+  <header id="mast">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#overview" aria-label="WARM">
+        <img src="assets/mark.svg" alt="" width="38" height="32">WARM
+      </a>
+      <nav id="nav" aria-label="Project">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#demos">Demos</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </nav>
+      <div class="head-tools">
+        <button id="theme" class="round" aria-label="Switch to dark mode"><svg class="ico"><use href="#moon"/></svg></button>
+        <button id="hamburger" class="round" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <svg class="ico"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="paper-title">
+      <div class="wrap hero-content">
+        <div class="intro">
+          <p class="eyebrow"><i></i> World–Action–Retrospection Model</p>
+          <h1 id="paper-title"><span class="hero-name">WARM</span>
+            <span class="paper-name"><span>Learning Which Experiences</span> <span>to Reuse in World Action Models</span></span>
+          </h1>
+          <div class="actions">
+            <button class="primary" id="watch"><svg class="ico" aria-hidden="true"><use href="#play"/></svg><span>Watch reel</span><span class="runtime">0:45</span></button>
+            <a class="secondary" href="#method"><span>How it works</span><svg aria-hidden="true" class="ico down"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="studio">
+          <div class="grid-fade"></div>
+          <div class="ground"></div>
+          <svg viewBox="0 0 720 480" fill="none" class="path-art" aria-hidden="true">
+            <path id="reach" d="M594 326C734 251 704 134 534 148C450 155 398 199 353 231S269 288 193 281" stroke-dasharray="5 7" stroke-width="1.8" stroke="currentColor" stroke-linecap="round"/>
+            <circle fill="#ff6329" r="4"><animateMotion dur="5.7s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.78;1" calcMode="linear"><mpath href="#reach"/></animateMotion></circle>
+          </svg>
+          <img class="robot" src="assets/images/studio.webp" alt="Illustration of a robot lifting a rubber duck above a plate with a banana." width="1536" height="1024" fetchpriority="high">
+          <svg class="callouts" aria-hidden="true" viewBox="0 0 720 480" fill="none">
+            <g stroke="currentColor" stroke-linecap="round" stroke-width="4.5">
+              <path d="M80 238 63 220M68 259l-30-4M72 282l-19 9"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="block demos" id="demos" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 id="demo-title">Real-world demos</h2>
+          <div class="demo-actions">
+            <div class="switch" id="gallery-cameras" role="group" aria-label="Preview camera">
+              <button aria-pressed="true" data-view="ext"><svg class="ico"><use href="#camera"/></svg><span>External</span></button>
+              <button aria-pressed="false" data-view="wrist"><svg class="ico"><use href="#focus"/></svg><span>Wrist</span></button>
+            </div>
+            <button id="motion" class="round outline" aria-label="Pause previews"><svg class="ico"><use href="#pause"/></svg></button>
+          </div>
+        </div>
+        <div class="gallery" id="gallery"></div>
+        <div class="media-note">
+          <span>Recorded on a PiPER arm</span><i></i>
+          <span>6× previews. Select a task for the full recording.</span>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="block method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 id="method-title">How WARM works</h2>
+          <button class="text-link" id="see-figure"><svg class="ico"><use href="#layers"/></svg><span>Full architecture</span><svg class="ico small"><use href="#diagonal"/></svg></button>
+        </div>
+        <p class="lead">The banana is on the table. All three plates are empty. Which one did it come from?</p>
+        <div class="walkthrough">
+          <div class="method-steps" id="steps"><p class="mobile-description" id="mobile-text"></p></div>
+          <div class="stage" id="stage" aria-label="Illustration of the return-to-plate task" role="group">
+            <div class="stage-head"><span class="stage-kicker" id="stage-name"></span>
+              <div><button class="round" id="replay-step" aria-label="Replay step"><svg class="ico"><use href="#reset"/></svg></button>
+              <button class="round" id="auto-step" aria-label="Pause walkthrough"><svg class="ico"><use href="#pause"/></svg></button></div>
+            </div>
+            <div id="diagram"></div>
+            <div class="stage-foot">
+              <div class="scene-label">Original plate</div>
+              <div class="switch plate-switch" id="plates" role="group" aria-label="Choose the original plate">
+                <button data-plate="left">Left</button><button data-plate="front">Front</button><button data-plate="right" aria-pressed="true">Right</button>
+              </div>
+              <div class="step-arrows"><button class="round outline" id="back-step" aria-label="Previous step"><svg class="ico left"><use href="#arrow"/></svg></button><button class="round outline" id="next-step" aria-label="Next step"><svg class="ico"><use href="#arrow"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="takeaway">
+          <span class="quote-mark" aria-hidden="true"></span><p>One forecast does two jobs. It helps WARM find actions that produced the right change before, then judge whether they can produce it here.</p>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="block results" aria-labelledby="result-title">
+      <div class="wrap">
+        <div class="section-bar"><h2 id="result-title">Results</h2><span class="chart-label">Select an evaluation to compare</span></div>
+        <div class="metrics" id="metrics"></div>
+        <div id="result-panel" aria-live="polite"></div>
+        <details class="extra" id="details">
+          <summary><span>View task breakdown</span><svg class="ico"><use href="#plus"/></svg></summary>
+          <div id="breakdown"></div>
+        </details>
+        <div class="ablation">
+          <h3>When does experience help?</h3>
+          <p class="ablation-intro">With more demonstrations to choose from, WARM completed 168 of 200 trials across four RMBench tasks. That’s 14 more successes than a model trained to retrieve by appearance alone, and 11 more than one trained with a fixed level of reliance.</p>
+          <div class="twins">
+            <article>
+              <p class="label">Action selection</p>
+              <h4>Finding a useful action</h4>
+              <p>In 120 test states, joint search found useful actions in 19 states that visual search missed. WARM picked a useful action in 15 of those 19. On the same joint shortlist, scoring a motion by its predicted effect here instead of its recorded effect raised hits from 34 to 45.</p>
+              <div class="mini-chart" id="hits"></div>
+              <small>Hits count proposals that advanced the task before refinement.</small>
+            </article>
+            <article>
+              <p class="label">Adaptive reuse</p>
+              <h4>When the skill is missing</h4>
+              <p>Even a poor set of candidates has a winner. With the target skill removed, WARM outperformed fixed reliance on both tasks and stayed within three points of the policy with reuse switched off.</p>
+              <div id="skills"></div>
+              <small>100 trials per task. The policy retains its own history with reuse off.</small>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg" width="38" height="32" alt="">WARM</a><span>World–Action–Retrospection Model</span>
+    <a href="#overview" class="back"><span>Back to top</span><svg class="ico up"><use href="#arrow"/></svg></a></div>
+  </footer>
+  <dialog id="player" aria-labelledby="clip-title">
+    <div class="player-shell">
+      <div class="player-head"><div><div class="player-meta" id="clip-info"></div><h2 id="clip-title"></h2></div>
+        <button class="round close" data-dismiss aria-label="Close player"><svg class="ico"><use href="#close"/></svg></button>
+      </div>
+      <div class="screen">
+        <video id="recording" muted playsinline preload="none" controls controlslist="noplaybackrate" aria-labelledby="clip-title" aria-describedby="instruction"></video>
+        <div class="chapter" id="chapter"></div>
+      </div>
+      <div class="film-tools">
+        <div class="switch" id="film-cameras" role="group" aria-label="Recording camera">
+          <button data-view="ext"><svg class="ico"><use href="#camera"/></svg><span>External</span></button>
+          <button data-view="wrist"><svg class="ico"><use href="#focus"/></svg><span>Wrist</span></button>
+        </div>
+        <div class="switch" id="surface" role="group" aria-label="Tabletop">
+          <button data-table="wood">Wood</button><button data-table="dark">Black</button>
+        </div>
+        <label id="speeds"><span>Speed</span><select id="rate" aria-label="Playback speed"></select></label>
+      </div>
+      <div class="clip-foot"><p id="instruction"></p><div><button id="prev-film" class="round" aria-label="Previous video"><svg class="ico left"><use href="#arrow"/></svg></button>
+        <button id="next-film" class="round" aria-label="Next video"><svg class="ico"><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="figure" aria-labelledby="figure-title">
+    <div class="figure-head"><strong id="figure-title">WARM architecture</strong>
+      <button id="magnify" class="text-link"><svg class="ico"><use href="#expand"/></svg><span>Zoom in</span></button>
+      <button class="round outline" data-dismiss aria-label="Close diagram"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." data-src="assets/images/architecture.webp"></div>
+  </dialog>
+  <noscript>Enable JavaScript to use the video player and the interactive figures.</noscript>
+</body>
+</html>
