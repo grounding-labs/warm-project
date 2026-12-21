@@ -23,8 +23,8 @@
     <path d="M15-17l5 1M-22 6l-1 3" stroke-width="2.9" stroke-linecap="round" stroke="#754523"/>
    </g>
    <g id="dish" filter="url(#drop)"><circle r="35" cy="2" fill="#bbb3aa"/><circle r="35" fill="#fafaf8" stroke="#fff"/><circle r="29" fill="url(#clay)" stroke="#ede8e2"/><path d="M-29-10a31 31 0 0 1 35-20" stroke="#fff" fill="none" stroke-width="2"/></g>
-   <g id="grip"><rect x="-9" y="-16" width="18" height="20" rx="4" fill="url(#jaw)"/><rect x="-25" y="-6" width="50" height="13" rx="4" fill="#373c3a"/><path d="M-22 4v19m44-19v19" stroke="#292f2e" stroke-linecap="round" stroke-width="7"/><rect x="-12" y="-12" width="24" height="4" rx="1" fill="#fc6933"/><circle r="2.5" fill="#a6a6a6"/></g>
-   <marker id="pointer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 2 5Z" fill="#ed541b"/></marker>
+   <g id="grip"><rect x="-9" y="-16" width="18" height="20" rx="4" fill="url(#jaw)"/><rect x="-25" y="-6" width="50" height="13" rx="4" fill="#373c3a"/><path d="M-22 4v19m44-19v19" stroke="#292f2e" stroke-linecap="round" stroke-width="7"/><rect x="-12" y="-12" width="24" height="4" rx="1" fill="#a083ff"/><circle r="2.5" fill="#a6a6a6"/></g>
+   <marker id="pointer" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10 2 5Z" fill="#7454db"/></marker>
   </defs>`;
   const plates=[[53,73],[126,143],[199,73]], center=[126,67];
   const put=(id,xy,extra='')=>`<use href="#${id}" x="${xy[0]}" y="${xy[1]}" ${extra}/>`;
@@ -34,7 +34,7 @@
     const [x,y]=plates[i],r=short ? .53 : 1;
     return `M126 67 Q${126+(x-126)*.6+(i===1?29:0)} ${i===1?87:15} ${126+(x-126)*r} ${67+(y-67)*r}`;
   }
-  const path=(d,yes,delay=0)=>`<path d="${d}" fill="none" stroke="${yes?'#ed541b':'#68655e'}" stroke-opacity="${yes?1:.68}" stroke-dasharray="${yes?'none':'4 5'}" stroke-width="${yes?3.5:2.3}" stroke-linecap="round" ${yes?'marker-end="url(#pointer)"':''} /><circle r="${yes?4:3}" fill="${yes?'#fb5a1f':'#58584f'}"><animateMotion dur="2.6s" begin="${delay}s" repeatCount="indefinite" path="${d}" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/></circle>`;
+  const path=(d,yes,delay=0)=>`<path d="${d}" fill="none" stroke="${yes?'#7454db':'#68655e'}" stroke-opacity="${yes?1:.68}" stroke-dasharray="${yes?'none':'4 5'}" stroke-width="${yes?3.5:2.3}" stroke-linecap="round" ${yes?'marker-end="url(#pointer)"':''} /><circle r="${yes?4:3}" fill="${yes?'#7454db':'#58584f'}"><animateMotion dur="2.6s" begin="${delay}s" repeatCount="indefinite" path="${d}" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear"/></circle>`;
   function board(x,y,scale,type){
     const dest=plates[origin];
     let paths='',fruit=put('fruit',type==='past'?dest:center),ring=true;
@@ -58,7 +58,7 @@
     }
     return `<g transform="translate(${x} ${y}) scale(${scale})"><rect width="252" height="200" rx="19" fill="url(#wood)"/><rect width="252" height="200" rx="19" fill="url(#grain)"/>
     ${plates.map(p=>put('dish',p)).join('')}
-    ${ring?`<circle cx="${dest[0]}" cy="${dest[1]}" r="39.5" stroke="#ef581d" stroke-width="2.5" fill="none" stroke-dasharray="5 4"><animateTransform attributeName="transform" type="rotate" from="0 ${dest.join(' ')}" to="360 ${dest.join(' ')}" dur="45s" repeatCount="indefinite"/></circle>`:''}
+    ${ring?`<circle cx="${dest[0]}" cy="${dest[1]}" r="39.5" stroke="#6747cc" stroke-width="2.5" fill="none" stroke-dasharray="5 4"><animateTransform attributeName="transform" type="rotate" from="0 ${dest.join(' ')}" to="360 ${dest.join(' ')}" dur="45s" repeatCount="indefinite"/></circle>`:''}
     ${paths}${fruit}</g>`;
   }
   function construct(index){
@@ -68,7 +68,7 @@
       let slots='';
       for(let i=0;i<32;i++){
         const col=i%8,row=Math.floor(i/8),active=i>=24,rot=active?direction+[-22,-8,0,14,-12,15,11,1][col]:[-173,104,16,-157,95,22,81,150,-9][(i*7+row)%9];
-        slots+=`<g transform="translate(${334+col*32} ${80+row*34})"><g class="slot" style="animation-delay:${i*.037}s"><rect x="-13" y="-13" width="27" height="27" rx="6" fill="${active?'#ffdbca':'var(--subtle)'}"/><path d="M-6 0H6m-5-5 5 5-5 5" transform="rotate(${rot})" stroke-linecap="round" fill="none" stroke="${active?'#c54a13':'var(--muted)'}" stroke-width="2"/></g></g>`;
+        slots+=`<g transform="translate(${334+col*32} ${80+row*34})"><g class="slot" style="animation-delay:${i*.037}s"><rect x="-13" y="-13" width="27" height="27" rx="6" fill="${active?'#e4ddff':'var(--subtle)'}"/><path d="M-6 0H6m-5-5 5 5-5 5" transform="rotate(${rot})" stroke-linecap="round" fill="none" stroke="${active?'#5733ad':'var(--muted)'}" stroke-width="2"/></g></g>`;
       }
       return txt(156,37,'Required change',18,620)+txt(446,37,'32 candidate events',18,620)+board(35,57,.95,'goal')+arrow(282,153)+slots+
       txt(447,232,'24 by appearance',16,510)+txt(447,255,'8 by view + effect',16,610,'middle','var(--rust)')+txt(310,299,'Search for motions toward the '+which+' plate.',17,540);

@@ -12,7 +12,7 @@ function setTheme(dark){
   const theme=$('#theme');
   theme.innerHTML=icon(dark?'sun':'moon');
   label(theme,dark?'Switch to light mode':'Switch to dark mode');
-  $('meta[name="theme-color"]').content=dark?'#181917':'#fbfaf6';
+  $('meta[name="theme-color"]').content='#0d1120';
 }
 let dark=false;
 try {dark=localStorage.getItem('warm-theme')==='dark';}catch{}
@@ -37,7 +37,7 @@ function markSection(){
   for(const node of $$('main>section')){
     if(node.getBoundingClientRect().top < Math.min(innerHeight*.34,230)) curr=node.id;
   }
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-6) curr='results';
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-6) curr='analysis';
   header.classList.toggle('scrolled',scrollY>12);
   if(curr===active) return;
   active=curr;
@@ -169,9 +169,9 @@ recording.onratechange=()=>{
     speed=recording.playbackRate;$('#rate').value=speed;
   }
 };
-function openVideo(idx){
-  film=idx;filmView=idx===-1?'ext':galleryView;layout='wood';speed=4;
-  player.showModal();syncModal();changeSource();
+function openVideo(idx,{view,table='wood',time=0}={}){
+  film=idx;filmView=view??(idx===-1?'ext':galleryView);layout=table;speed=4;
+  player.showModal();syncModal();changeSource(time);
 }
 player.addEventListener('close',()=>{
   ++sourceID;
@@ -197,10 +197,6 @@ function zoom(on){
  $('#magnify span').textContent=on?'Fit':'Zoom in';
  if(!on){zoomArea.scrollLeft=0;zoomArea.scrollTop=0;}
 }
-$('#see-figure').onclick=()=>{
-  const img=zoomArea.querySelector('img');if(!img.src)img.src=img.dataset.src;
-  zoom(false);figure.showModal();syncModal();
-};
 $('#magnify').onclick=()=>zoom(!zoomArea.classList.contains('zoomed'));
 zoomArea.onclick=e=>{
  const r=zoomArea.getBoundingClientRect(), u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
