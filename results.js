@@ -22,7 +22,7 @@
   const metrics=$('#metrics');
   function table(label,cols,rows,unit,options={}){
     const {index=0,ranking=false,avg=false}=options;
-    const best=cols.map((_,i)=>Math.max(...rows.map(r=>r[i+1]??-Infinity)));
+    const best=ranking ? cols.map((_,i)=>Math.max(...rows.map(r=>r[i+1]??-Infinity))) : [];
     const fmt=(num,i)=>{
       if(typeof num==='string')return num;
       if(num===null)return '—';
@@ -85,26 +85,26 @@
       more:'Of the 45 useful proposals, 42 still made progress after refinement. The decoder also repaired 25 of the other 75 proposals. Together that gives 67 states with progress, compared with 56 when the gate was closed.',
       note:'120 restored states, 30 per task. We measured local progress over up to 32 commands before replanning.'},
     {tab:'Distractors',f:['retrieval_robustness'],ref:'Figure 7',title:'When similar actions mislead',
-      body:'Visual similarity can bring back an action that changes the wrong thing. We replaced half the retrieval slots with distracting events and compared the full policy with one that skips the explicit effect comparison.',
-      more:'With similar distractors, success fell from 96.0% to 85.3% for WARM and from 92.4% to 61.9% without the effect check. Checking effects reduced the drop by 19.8 percentage points.',
-      note:'Separate task-aware control study. Put Back Block and Press Button, five runs of 100 resets per task. The orange line marks the history-only policy.'},
+      body:'A familiar-looking motion can put a block in the wrong place or repeat a button press. When visually similar events filled half the retrieval slots, WARM succeeded in 85.6% of trials versus 61.8% without the effect check.',
+      more:'The gap grew from 3.5 points under normal retrieval to 23.8 with similar distractors. Checking what each motion would do in the current scene reduced the drop in success by 20.3 points, from 30.7 to 10.4.',
+      note:'Task-aware retrieval on Put Back Block and Press Button, with five runs of 100 resets per task. The orange line marks the history-only policy at 68.9% (Table 14).'},
     {tab:'Gate behavior',f:['gate','adaptive'],ref:'Figure 8',title:'How much does the policy reuse?',
-      body:'With similar distractors, the median effective gate was 0.51 for applicable proposals and 0.00 for inapplicable ones. A top-ranked action can therefore have little influence on the generated motion.',
-      more:'In a separate comparison, the learned gate reached 85.2% success with similar distractors, compared with 74.2% for a constant score. The same difference was just 0.5 points under normal retrieval.',
-      note:'In these task-aware experiments, the gate plot shows medians and interquartile ranges. The success plot shows means and sample standard deviations across three training seeds.'}
+      body:'With similar distractors, the median gate was 0.51 for useful proposals and 0.00 for unsuitable ones. Even a top-ranked motion can have little influence when its predicted effect conflicts with the task.',
+      more:'The advantage of learned over constant utility grew from 0.5 points under normal retrieval to 5.0 with random distractors and 11.2 with similar ones. In the last condition, the learned policy succeeded in 512 of 600 trials (85.3%) versus 445 (74.2%).',
+      note:'The gate plot shows medians and interquartile ranges for 400 queries per condition (Table 20). The success plot shows the mean ± sample SD across three training seeds in a separate experiment (Table 22). Differences use unrounded values.'}
   ];
   const charts={
     bank_composition:'Success during natural bank expansion and after removing the target skill.',
     selection_progress:'The source of the 45 useful proposals and changes after refinement.',
-    retrieval_robustness:'Task success under normal, random and similar distraction.',
+    retrieval_robustness:'With similar distractors, WARM retains 85.6% success and reduces the drop by 20.3 percentage points.',
     gate:'Distribution of the effective gate by applicability.',
-    adaptive:'Learned and fixed reuse compared across three retrieval conditions.'
+    adaptive:'The learned utility advantage rises from 0.5 to 5.0 to 11.2 points across normal, random and similar retrieval.'
   };
   function study(i){
     const e=evidence[i];
     $$('#study-menu button').forEach((b,j)=>selected(b,i===j));
     $('#insight').innerHTML=`<div class="finding"><h4>${e.title}</h4><p>${e.body}</p><p>${e.more}</p></div>
-      <figure class="experiment"><div class="plots">${e.f.map(f=>`<button class="zoomable" data-fig="${f}" aria-label="Inspect ${charts[f]}"><img src="assets/images/${f}.webp" alt="${charts[f]}" loading="lazy"></button>`).join('')}</div>
+      <figure class="experiment"><div class="plots">${e.f.map(f=>`<button class="zoomable" data-fig="${f}" aria-label="Inspect ${charts[f]}"><img src="assets/images/${f}.webp${f==='adaptive'||f==='retrieval_robustness'?'?v=3':''}" alt="${charts[f]}" loading="lazy"></button>`).join('')}</div>
       <figcaption><b>${e.ref}</b>${e.note}</figcaption></figure>`;
   }
   evidence.forEach((e,i)=>{
@@ -122,9 +122,36 @@
     ['Preserving and repairing actions','Table 6',['Repair ↑','Damage ↓','Progress (%) ↑'],
       [['Raw proposal','—','—','37.50'],['Closed-I','21/75','10/45','46.67'],['WARM','25/75','3/45','55.83']],
       'Local progress before replanning','Both decoders start from the same 45 useful and 75 unsuccessful proposals. Compared with closing the gate, WARM preserves seven more useful motions and repairs four more misses.'],
+    ['Selecting an applicable action','Table 18',['PBB','PB','BT','Macro'],
+      [
+        ['Uniform random','17.75 / 29.34','15.69 / 35.65','13.38 / 33.86','15.60 / 32.95'],
+        ['Historical','20.00 / 33.06','17.50 / 39.77','15.00 / 37.97','17.50 / 36.94'],
+        ['Predicted','23.00 / 38.02','20.00 / 45.45','17.00 / 43.04','20.00 / 42.17'],
+        ['Rank + b','27.00 / 44.63','23.00 / 52.27','19.00 / 48.10','23.00 / 48.33'],
+        ['Full selector','31.00 / 51.24','28.00 / 63.64','23.00 / 58.23','27.33 / 57.70']
+      ],
+      'All queries / covered queries (%)','In a separate test with 200 queries per task, a useful action was available in 121 pools on Put Back Block, 88 on Press Button and 79 on Battery Try. Adding the effect check to Rank + b raised accuracy on covered pools from 48.33% to 57.70%. Across all queries, scoring predicted effects instead of historical ones gained 2.5 points (95% CI 0.83 to 4.5). Macro scores weight tasks equally.',
+      {first:'Selection rule',id:'selection-accuracy'}],
+    ['Learned and constant utility under distraction','Table 22',['Normal ↑','Random ↑','Similar ↑','Drop ↓'],
+      [
+        ['PBB · Learned','99.3 ± 0.6','94.3 ± 2.1','89.0 ± 2.6','10.3 ± 2.5'],
+        ['PBB · Constant','99.0 ± 1.0','89.7 ± 2.3','78.7 ± 3.1','20.3 ± 2.1'],
+        ['PB · Learned','92.3 ± 2.1','86.3 ± 2.5','81.7 ± 2.1','10.7 ± 2.1'],
+        ['PB · Constant','91.7 ± 2.5','81.0 ± 3.0','69.7 ± 2.9','22.0 ± 1.7'],
+        ['Macro · Learned','95.8 ± 1.3','90.3 ± 2.3','85.3 ± 2.3','10.5 ± 1.7'],
+        ['Macro · Constant','95.3 ± 1.8','85.3 ± 2.6','74.2 ± 2.9','21.2 ± 1.5']
+      ],
+      'Success (%) and drop (points) · mean ± SD','Learning how much guidance to use cut the drop from normal retrieval to similar distractors from 21.2 to 10.5 points. Each seed uses 100 trials per task and condition. For the macro rows, we average both tasks within each seed, then report the mean and sample SD across three seeds. We compute differences before rounding.',
+      {first:'Task · Utility',index:4,id:'learned-utility'}],
     ['Replanning time and memory','Appendix C',['Median (ms)','p95 (ms)','Allocated (GiB)'],
       [['Fast-WAM release','366.3','381.8','23.31'],['Pooled','476.5','501.1','23.61'],['Full','473.4','500.3','23.62']],
       'Single H100 · 100 recorded inputs','The 3,000-update Full and Pooled controls use the same retrieval workload. Full gains 12.5 points on average over Press Button and Battery Try with a 3.1 ms lower median latency. Fast-WAM is a separate release reference.']
   ];
-  $('#more-tables').innerHTML='<p class="kicker">Detailed measurements</p>'+folds.map(([title,ref,columns,rows,unit,body])=>`<details class="fold"><summary>${title}${icon('plus')}</summary><div class="readout"><p>${body}</p><div>${table(ref,columns,rows,unit,{index:rows.length-1,first:ref==='Table 5'?'Effect estimate':'Method'})}</div></div></details>`).join('');
+  $('#more-tables').innerHTML='<p class="kicker">Detailed measurements</p>'+folds.map(([title,ref,columns,rows,unit,body,meta={}])=>{
+    const first=meta.first || (ref==='Table 5'?'Effect estimate':'Method');
+    const grid=table(ref,columns,rows,unit,{index:meta.index??rows.length-1,first});
+    const attrs=meta.id?` id="${meta.id}"`:'';
+    return `<details class="fold"${attrs}><summary>${title}${icon('plus')}</summary><div class="readout"><p>${body}</p><div>${grid}<div class="data-note scroll-note">Scroll for more →</div></div></div></details>`;
+  }).join('');
+  $$('#more-tables details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)noteOverflow(d)}));
 })();

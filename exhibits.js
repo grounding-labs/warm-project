@@ -201,9 +201,9 @@
   document.addEventListener('visibilitychange',timerForGuide);
 
   let figKey='architecture';
-  function showFig(key){
+  function showFig(key,src){
     const dest=zoomArea.querySelector('img'),info=figures[key];
-    dest.alt=info[2]||info[1];dest.src='assets/images/'+key+'.webp';
+    dest.alt=info[2]||info[1];dest.src=src||'assets/images/'+key+'.webp';
     $('#figure-title').textContent=info[0]+' · '+info[1];
     zoom(false);figure.showModal();syncModal();
   }
@@ -220,7 +220,7 @@
   $$('#model-tabs button').forEach(b=>b.onclick=()=>inlineFig(b.dataset.figure));
   $('#see-figure').onclick=$('#diagram-image').onclick=()=>showFig(figKey);
   document.addEventListener('click',e=>{
-    const fig=e.target.closest('[data-fig]');if(fig)showFig(fig.dataset.fig);
+    const fig=e.target.closest('[data-fig]');if(fig)showFig(fig.dataset.fig,fig.closest('.plots')?fig.querySelector('img')?.src:null);
   });
   inlineFig('architecture');
   // Make the reveal progressive, keeping content visible if scripting is disabled.

@@ -327,6 +327,14 @@ thead th{background:var(--faint);font-size:13.5px;font-weight:520;line-height:1.
 .readout{display:grid;grid-template-columns:33% minmax(0,1fr);gap:6%;margin:13px 0 35px}
 .readout p{margin-top:0}
 .readout table{min-width:460px}
+.readout .scroll-note{display:none}
+.readout .overflows .scroll-note{display:block}
+#selection-accuracy table,#learned-utility table{min-width:550px;font-size:14px}
+#selection-accuracy td,#learned-utility td{white-space:nowrap}
+#selection-accuracy :is(td,th),#learned-utility :is(td,th){padding-inline:10px}
+@media(min-width:901px) and (max-width:1150px){
+  #selection-accuracy .readout,#learned-utility .readout{grid-template-columns:minmax(0,1fr);gap:16px}
+}
 #figure .figure-head strong{font-weight:610;line-height:1.26}
 @media print{
  .waiting{opacity:1;transform:none}
