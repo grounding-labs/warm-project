@@ -201,9 +201,10 @@
   document.addEventListener('visibilitychange',timerForGuide);
 
   let figKey='architecture';
+  const figureSource=key=>'assets/images/'+key+'.webp'+(key==='overview'?'?v=5':'');
   function showFig(key,src){
     const dest=zoomArea.querySelector('img'),info=figures[key];
-    dest.alt=info[2]||info[1];dest.src=src||'assets/images/'+key+'.webp';
+    dest.alt=info[2]||info[1];dest.src=src||figureSource(key);
     $('#figure-title').textContent=info[0]+' · '+info[1];
     zoom(false);figure.showModal();syncModal();
   }
@@ -211,7 +212,7 @@
     finishGuide();guideBox.hidden=key!=='architecture';figKey=key;
     $$('#model-tabs button').forEach(b=>selected(b,key===b.dataset.figure));
     const img=$('#diagram-image img'),info=figures[key];
-    if(key!=='architecture'||img.dataset.active)img.src='assets/images/'+key+'.webp';
+    if(key!=='architecture'||img.dataset.active)img.src=figureSource(key);
     img.dataset.active=key;
     img.alt=info[2];
     describe(info[0],info[2]);
