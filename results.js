@@ -89,22 +89,22 @@
       more:'The gap grew from 3.5 points under normal retrieval to 23.8 with similar distractors. Checking what each motion would do in the current scene reduced the drop in success by 20.3 points, from 30.7 to 10.4.',
       note:'Task-aware retrieval on Put Back Block and Press Button, with five runs of 100 resets per task. The orange line marks the history-only policy at 68.9% (Table 14).'},
     {tab:'Gate behavior',f:['gate','adaptive'],ref:'Figure 8',title:'How much does the policy reuse?',
-      body:'With similar distractors, the median gate was 0.51 for useful proposals and 0.00 for unsuitable ones. Even a top-ranked motion can have little influence when its predicted effect conflicts with the task.',
-      more:'The advantage of learned over constant utility grew from 0.5 points under normal retrieval to 5.0 with random distractors and 11.2 with similar ones. In the last condition, the learned policy succeeded in 512 of 600 trials (85.3%) versus 445 (74.2%).',
-      note:'The gate plot shows medians and interquartile ranges for 400 queries per condition (Table 20). The success plot shows the mean ± sample SD across three training seeds in a separate experiment (Table 22). Differences use unrounded values.'}
+      body:'A motion can rank first and still be a poor fit. With visually similar distractors, the median gate was 0.52 for useful actions and 0.00 for unsuitable ones. Among proposals that passed the fixed checks, the learned score rejected 50.5% of unsuitable actions and 8.3% of useful ones.',
+      more:'The success advantage over constant utility grew from 0.7 points under normal retrieval to 4.7 with random distractors and 11.3 with similar ones. In the last condition, WARM succeeded in 512 of 600 trials (85.3%) versus 444 (74.0%).',
+      note:'Left, the gate median and interquartile range over 400 queries per condition (Table 20). Right, mean success ± sample SD across three training seeds in a separate experiment (Table 22). Differences use unrounded values.'}
   ];
   const charts={
     bank_composition:'Success during natural bank expansion and after removing the target skill.',
     selection_progress:'The source of the 45 useful proposals and changes after refinement.',
     retrieval_robustness:'With similar distractors, WARM retains 85.6% success and reduces the drop by 20.3 percentage points.',
-    gate:'Distribution of the effective gate by applicability.',
-    adaptive:'The learned utility advantage rises from 0.5 to 5.0 to 11.2 points across normal, random and similar retrieval.'
+    gate:'With similar distractors, median gate strength is 0.52 for applicable actions and 0.00 for inapplicable actions.',
+    adaptive:'Learned utility improves success by 0.7, 4.7 and 11.3 percentage points with normal retrieval, random distractors and similar distractors, respectively.'
   };
   function study(i){
     const e=evidence[i];
     $$('#study-menu button').forEach((b,j)=>selected(b,i===j));
     $('#insight').innerHTML=`<div class="finding"><h4>${e.title}</h4><p>${e.body}</p><p>${e.more}</p></div>
-      <figure class="experiment"><div class="plots">${e.f.map(f=>`<button class="zoomable" data-fig="${f}" aria-label="Inspect ${charts[f]}"><img src="assets/images/${f}.webp${f==='adaptive'||f==='retrieval_robustness'?'?v=3':''}" alt="${charts[f]}" loading="lazy"></button>`).join('')}</div>
+      <figure class="experiment"><div class="plots">${e.f.map(f=>`<button class="zoomable" data-fig="${f}" aria-label="Inspect ${charts[f]}"><img src="assets/images/${f}.webp${f==='adaptive'||f==='gate'?'?v=4':f==='retrieval_robustness'?'?v=3':''}" alt="${charts[f]}" loading="lazy"></button>`).join('')}</div>
       <figcaption><b>${e.ref}</b>${e.note}</figcaption></figure>`;
   }
   evidence.forEach((e,i)=>{
@@ -130,18 +130,18 @@
         ['Rank + b','27.00 / 44.63','23.00 / 52.27','19.00 / 48.10','23.00 / 48.33'],
         ['Full selector','31.00 / 51.24','28.00 / 63.64','23.00 / 58.23','27.33 / 57.70']
       ],
-      'All queries / covered queries (%)','In a separate test with 200 queries per task, a useful action was available in 121 pools on Put Back Block, 88 on Press Button and 79 on Battery Try. Adding the effect check to Rank + b raised accuracy on covered pools from 48.33% to 57.70%. Across all queries, scoring predicted effects instead of historical ones gained 2.5 points (95% CI 0.83 to 4.5). Macro scores weight tasks equally.',
+      'All queries / covered queries (%)','In a separate test with 200 queries per task, a useful action was available in 121 pools on Put Back Block, 88 on Press Button and 79 on Battery Try. Adding the effect check to Rank + b raised accuracy on covered pools from 48.33% to 57.70%. Across all queries, scoring predicted effects instead of historical ones gained 2.50 points (95% CI 0.83 to 4.50). Macro scores weight tasks equally.',
       {first:'Selection rule',id:'selection-accuracy'}],
     ['Learned and constant utility under distraction','Table 22',['Normal ↑','Random ↑','Similar ↑','Drop ↓'],
       [
         ['PBB · Learned','99.3 ± 0.6','94.3 ± 2.1','89.0 ± 2.6','10.3 ± 2.5'],
-        ['PBB · Constant','99.0 ± 1.0','89.7 ± 2.3','78.7 ± 3.1','20.3 ± 2.1'],
+        ['PBB · Constant','99.0 ± 1.0','89.7 ± 2.3','78.3 ± 3.1','20.7 ± 2.1'],
         ['PB · Learned','92.3 ± 2.1','86.3 ± 2.5','81.7 ± 2.1','10.7 ± 2.1'],
-        ['PB · Constant','91.7 ± 2.5','81.0 ± 3.0','69.7 ± 2.9','22.0 ± 1.7'],
-        ['Macro · Learned','95.8 ± 1.3','90.3 ± 2.3','85.3 ± 2.3','10.5 ± 1.7'],
-        ['Macro · Constant','95.3 ± 1.8','85.3 ± 2.6','74.2 ± 2.9','21.2 ± 1.5']
+        ['PB · Constant','91.3 ± 2.5','81.7 ± 3.1','69.7 ± 2.9','21.7 ± 1.2'],
+        ['Macro · Learned','95.8 ± 1.2','90.3 ± 2.1','85.3 ± 2.0','10.5 ± 1.3'],
+        ['Macro · Constant','95.2 ± 1.8','85.7 ± 2.1','74.0 ± 2.8','21.2 ± 1.0']
       ],
-      'Success (%) and drop (points) · mean ± SD','Learning how much guidance to use cut the drop from normal retrieval to similar distractors from 21.2 to 10.5 points. Each seed uses 100 trials per task and condition. For the macro rows, we average both tasks within each seed, then report the mean and sample SD across three seeds. We compute differences before rounding.',
+      'Success (%) and drop (points) · mean ± SD','The learned policy lost 10.5 points from normal retrieval to similar distraction. The constant control lost 21.2 points, a further 10.7 points. Each seed uses 100 trials per task and condition. For the macro rows, we average both tasks within each seed, then report the mean and sample SD across three seeds. We compute differences before rounding.',
       {first:'Task · Utility',index:4,id:'learned-utility'}],
     ['Replanning time and memory','Appendix C',['Median (ms)','p95 (ms)','Allocated (GiB)'],
       [['Fast-WAM release','366.3','381.8','23.31'],['Pooled','476.5','501.1','23.61'],['Full','473.4','500.3','23.62']],
