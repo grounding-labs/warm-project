@@ -8,7 +8,7 @@
      rows:[['WARM',63,17,16,15,15],['π₀.₅',44,14,13,8,9],['Fast-WAM',40,13,12,7,8]]},
     {name:'RMBench',value:'86.6',unit:'%',note:'9 tasks · 900 rollouts',scale:100,
      title:'Using more than one observation',
-     body:'WARM succeeded in 779 of 900 trials, matching or exceeding the best score on eight of nine tasks. On the four tasks requiring several past observations, it averaged 87.3% versus 81.5% for MemoryWAM. The largest gain came on Battery Try (65% vs. 41%), where feedback can rule out repeating an earlier attempt.',
+     body:'After 12,500 updates across all nine tasks, one WARM policy succeeded in 779 of 900 trials and matched or exceeded the best score on eight tasks. On the four tasks requiring several past observations, it averaged 87.3% versus 81.5% for MemoryWAM. The largest gain came on Battery Try (65% vs. 41%), where feedback can rule out repeating an earlier attempt.',
      cols:['Observe and Pick Up','Rearrange Blocks','Put Back Block','Swap Blocks','Swap T','Battery Try','Blocks Ranking Try','Cover Blocks','Press Button'],
      rows:[['WARM',86.6,33,100,100,100,97,65,100,96,88],['MemoryWAM',83,27,100,100,100,94,41,100,98,87],['DIM-WAM',69.8,13,99,98,96,97,48,87,56,34],['EventVLA (VA)',67.8,21,96,95,96,87,35,81,97,3],['HiMem-WAM',26.3,28,33,32,38,27,28,24,19,8],['Fast-WAM',5.9,0,0,0,0,7,20,26,0,0],['π₀.₅',10.4,9,13,11,24,15,16,6,0,0],['WLA-0',null,null,null,null,null,null,45,23,84,74]]},
     {name:'LIBERO',value:'99.3',unit:'%',note:'40 tasks · 2,000 rollouts',scale:100,
@@ -145,7 +145,7 @@
       {first:'Task · Utility',index:4,id:'learned-utility'}],
     ['Replanning time and memory','Appendix C',['Median (ms)','p95 (ms)','Allocated (GiB)'],
       [['Fast-WAM release','366.3','381.8','23.31'],['Pooled','476.5','501.1','23.61'],['Full','473.4','500.3','23.62']],
-      'Single H100 · 100 recorded inputs','The 3,000-update Full and Pooled controls use the same retrieval workload. Full gains 12.5 points on average over Press Button and Battery Try with a 3.1 ms lower median latency. Fast-WAM is a separate release reference.']
+      'Single H100 · 100 recorded inputs','We trained two separate controls for 8,000 updates each and matched their retrieval workload. Full and Pooled averaged 69.0% and 56.5% success on Press Button and Battery Try, a 12.5-point gap. The same two checkpoints differed by 3.1 ms in median latency and 0.8 ms at p95. Fast-WAM is a separate release reference.']
   ];
   $('#more-tables').innerHTML='<p class="kicker">Detailed measurements</p>'+folds.map(([title,ref,columns,rows,unit,body,meta={}])=>{
     const first=meta.first || (ref==='Table 5'?'Effect estimate':'Method');
