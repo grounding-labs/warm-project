@@ -72,13 +72,13 @@
   render(0);
   addEventListener('resize',()=>noteOverflow(document));document.fonts.ready.then(()=>noteOverflow(document));
   $('#ablation-grid').innerHTML=table('Table 3',['PBB','RB','PB','BT','Mean'],[
-    ['Visual-R',94,84,78,52,77],['Static-R',96,86,80,52,78.5],['WARM',98,90,86,62,84]
+    ['Visual-R',94,88,78,52,78],['Static-R',96,90,82,56,81],['WARM',100,98,86,66,87.5]
   ],'Success with the expanded bank (%)',{index:2,ranking:true,avg:true})+
     '<small>Put Back Block, Rearrange Blocks, Press Button and Battery Try. Each task uses 50 paired starts and training seed 3407.</small>';
   const evidence=[
     {tab:'Bank expansion',f:['bank_composition'],ref:'Figure 3',title:'What if the library changes?',
-      body:'Adding demonstrations from other tasks reduced success by one percentage point for WARM and seven for ReCAP. The gap between the two grew from 4.5 to 10.5 points.',
-      more:'After the target skill was removed, WARM exceeded Static-R by 11 points on Press Button and 9 on Battery Try. It stayed within three points of Closed-I, which shuts off both inputs from the bank.',
+      body:'Adding demonstrations from other tasks raised WARM’s success rate from 85.0% to 87.5% on the same 200 starts. ReCAP fell from 80.5% to 73.5%, widening the gap from 4.5 to 14.0 points.',
+      more:'With the target skill available, WARM gained 20 points on each task over Closed-I, which blocks both inputs from the bank. Removing the skill narrowed that advantage to 3 points on Press Button and 1 on Battery Try. WARM still led Static-R by 11 and 9 points, respectively.',
       note:'Four tasks, 50 paired starts each for expansion. Skill removal uses 100 starts per task. Whiskers show 95% Wilson intervals for each success rate.'},
     {tab:'Action selection',f:['selection_progress'],ref:'Figure 6',title:'Where do useful actions enter?',
       body:'Joint search found useful motions in 19 states missed by visual search and lost coverage in four others. WARM chose a useful motion in 15 of the 19 new cases. Visual search alone would have put a third of all 45 hits beyond the reach of any ranker.',
@@ -94,7 +94,7 @@
       note:'Left, the gate median and interquartile range over 400 queries per condition (Table 20). Right, mean success ± sample SD across three training seeds in a separate experiment (Table 22). Differences use unrounded values.'}
   ];
   const charts={
-    bank_composition:'Success during natural bank expansion and after removing the target skill.',
+    bank_composition:'Bank expansion raised WARM’s success by 2.5 points and reduced ReCAP’s by 7.0. Removing the target skill narrowed WARM’s lead over Closed-I on both tasks.',
     selection_progress:'The source of the 45 useful proposals and changes after refinement.',
     retrieval_robustness:'With similar distractors, WARM retains 85.6% success and reduces the drop by 20.3 percentage points.',
     gate:'With similar distractors, median gate strength is 0.52 for applicable actions and 0.00 for inapplicable actions.',
@@ -104,7 +104,7 @@
     const e=evidence[i];
     $$('#study-menu button').forEach((b,j)=>selected(b,i===j));
     $('#insight').innerHTML=`<div class="finding"><h4>${e.title}</h4><p>${e.body}</p><p>${e.more}</p></div>
-      <figure class="experiment"><div class="plots">${e.f.map(f=>`<button class="zoomable" data-fig="${f}" aria-label="Inspect ${charts[f]}"><img src="assets/images/${f}.webp${f==='adaptive'||f==='gate'?'?v=4':f==='retrieval_robustness'?'?v=3':''}" alt="${charts[f]}" loading="lazy"></button>`).join('')}</div>
+      <figure class="experiment"><div class="plots">${e.f.map(f=>`<button class="zoomable" data-fig="${f}" aria-label="Inspect ${charts[f]}"><img src="assets/images/${f}.webp${f==='bank_composition'?'?v=6':f==='adaptive'||f==='gate'?'?v=4':f==='retrieval_robustness'?'?v=3':''}" alt="${charts[f]}" loading="lazy"></button>`).join('')}</div>
       <figcaption><b>${e.ref}</b>${e.note}</figcaption></figure>`;
   }
   evidence.forEach((e,i)=>{
@@ -124,13 +124,13 @@
       'Local progress before replanning','Both decoders start from the same 45 useful and 75 unsuccessful proposals. Compared with closing the gate, WARM preserves seven more useful motions and repairs four more misses.'],
     ['Selecting an applicable action','Table 18',['PBB','PB','BT','Macro'],
       [
-        ['Uniform random','17.75 / 29.34','15.69 / 35.65','13.38 / 33.86','15.60 / 32.95'],
-        ['Historical','20.00 / 33.06','17.50 / 39.77','15.00 / 37.97','17.50 / 36.94'],
-        ['Predicted','23.00 / 38.02','20.00 / 45.45','17.00 / 43.04','20.00 / 42.17'],
-        ['Rank + b','27.00 / 44.63','23.00 / 52.27','19.00 / 48.10','23.00 / 48.33'],
-        ['Full selector','31.00 / 51.24','28.00 / 63.64','23.00 / 58.23','27.33 / 57.70']
+        ['Uniform random','17.72 / 29.29','15.67 / 35.62','13.30 / 33.66','15.56 / 32.86'],
+        ['Historical','19.50 / 32.23','17.50 / 39.77','15.00 / 37.97','17.33 / 36.66'],
+        ['Predicted','23.00 / 38.02','20.50 / 46.59','16.50 / 41.77','20.00 / 42.13'],
+        ['Rank + b','26.50 / 43.80','23.00 / 52.27','20.00 / 50.63','23.17 / 48.90'],
+        ['Full selector','32.00 / 52.89','28.50 / 64.77','23.50 / 59.49','28.00 / 59.05']
       ],
-      'All queries / covered queries (%)','In a separate test with 200 queries per task, a useful action was available in 121 pools on Put Back Block, 88 on Press Button and 79 on Battery Try. Adding the effect check to Rank + b raised accuracy on covered pools from 48.33% to 57.70%. Across all queries, scoring predicted effects instead of historical ones gained 2.50 points (95% CI 0.83 to 4.50). Macro scores weight tasks equally.',
+      'All queries / covered queries (%)','Out of 200 queries per task, 121 on Put Back Block, 88 on Press Button and 79 on Battery Try had a useful action in the pool. Within those pools, adding the effect check to Rank + b raised accuracy from 48.90% to 59.05%, averaged equally across tasks. Across all 600 queries, the full selector made 168 useful choices, up from 139. Scoring by predicted effects alone yielded 120 hits versus 104 for historical effects, a 2.67-point gain.',
       {first:'Selection rule',id:'selection-accuracy'}],
     ['Learned and constant utility under distraction','Table 22',['Normal ↑','Random ↑','Similar ↑','Drop ↓'],
       [
