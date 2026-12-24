@@ -13,7 +13,7 @@
 - The affiliation section rendered five institution cards at desktop and stacked cleanly on mobile
 - All seven new WebP logo delivery files returned HTTP 200 from the local server
 - The latest layout audit found no document or body overflow at 360, 768, 1280 or 1440 CSS pixels
-- Figure 3A keeps the close WARM points on their measured x positions and offsets the labels to separate rows
+- Figure 3A uses an explicit 50-100% success scale, places all four markers on their row baselines, and uses separate colors for base and expanded banks
 - Figure C.2 title and chart labels remain inside their cards at 360px and 390px
 - Figure 4 execution evidence preserves the cropped 486:281 sequence aspect ratio from the source PDF
 - Method, C.3 and Figure 4 paper graphics load from PDF-derived SVG assets. Raster images remain only where the source evidence itself contains photographs or video stills.
@@ -50,6 +50,7 @@ The final run reported CLS `0`, LCP about `3.53 s`, total blocking time about `1
 - `docs/screenshots/desktop-analysis-layout.png`
 - `docs/screenshots/desktop-analysis-layout-dark.png`
 - `docs/screenshots/desktop-bank-analysis-layout.png`
+- `docs/screenshots/mobile-bank-analysis-layout.png`
 - `docs/screenshots/mobile-analysis-layout.png`
 - `docs/screenshots/desktop-real-results-layout.png`
 - `docs/screenshots/desktop-sequences-layout.png`
