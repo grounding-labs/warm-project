@@ -3,7 +3,7 @@
 :root{
  --paper:#f7f5fc;--surface:#fff;--ink:#24313c;--muted:#4b6170;--soft:#718291;--line:#d9e1e7;
  --subtle:#edf3f5;--faint:#fbfcfd;--light:#eee8fb;--dot:#aebcc7;
- --accent:#63449a;--rust:#63449a;--mint:#33886e;--header:#24313cef;
+ --accent:#63449a;--rust:#63449a;--mint:#33886e;--blue:#6ca6c5;--orange:#de7e35;--coral:#ac3d55;--header:#35245bfa;
  --shadow:0 2px 5px #16214903,0 17px 45px -24px #25306f30;
 
  --mono:Geist,monospace;--font:DM,'Noto Sans CJK SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;--display:Georgia,'Times New Roman','Noto Serif CJK SC',serif;
@@ -13,7 +13,7 @@
 }
 :root[data-theme=dark]{
  color-scheme:dark;--paper:#101923;--surface:#17232d;--ink:#f4f7f8;--muted:#bdc9cf;--soft:#9eafb9;--line:#30434e;
- --subtle:#21333d;--faint:#1c2b35;--light:#302448;--dot:#617783;--accent:#c6a9e8;--rust:#c6a9e8;--mint:#74d7bb;
+ --subtle:#302748;--faint:#241e38;--light:#3b2b5b;--dot:#7d7199;--accent:#d6b5f2;--rust:#f0b37f;--mint:#78d3b3;--blue:#8db8d5;--orange:#f0b37f;--coral:#d97c91;--header:#35245bf2;
 
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -167,13 +167,15 @@ footer .back{margin-left:auto;gap:10px;font-size:15px;font-weight:550}
 footer .ico{width:16px;height:16px}
 
 /* Camera reel and benchmark shortcuts */
-#mast,footer{--paper:#0b1021;--line:#ffffff1c;--muted:#bbc3da;--ink:white;--subtle:#ffffff14;--accent:#8aead9;--rust:#a2f1e6;color:white}
-footer{background:var(--paper)}
+#mast,footer{--paper:#30224b;--line:#ffffff2b;--muted:#eee7ff;--ink:white;--subtle:#ffffff18;--accent:#dfb9f6;--rust:#f1b47d;--mint:#8ad8bd;--header:#35245bfa;color:white}
+footer{background:linear-gradient(118deg,#2d2048,#4a3272)}
 #mast .brand{letter-spacing:-.045em;font-weight:760}
 .hero{
  position:relative;color:#f8f9ff;
- background:radial-gradient(50% 82% at 86% 45%,#56d6df26,transparent 77%),
- radial-gradient(46% 74% at 51% 56%,#7965f338,transparent 84%),linear-gradient(118deg,#0b1021 13%,#10152c 69%,#0d152a);
+ background:radial-gradient(48% 72% at 91% 16%,#de7e3566,transparent 74%),
+ radial-gradient(52% 78% at 8% 13%,#6ca6c566,transparent 76%),
+ radial-gradient(48% 70% at 55% 88%,#33886e66,transparent 78%),
+ linear-gradient(118deg,#30204e 8%,#56377b 52%,#315873 100%);
 }
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.042;pointer-events:none;
  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence baseFrequency='.86' stitchTiles='stitch' numOctaves='3'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23a)' d='M0 0h200v200H0z'/%3E%3C/svg%3E")}
@@ -182,7 +184,7 @@ footer{background:var(--paper)}
 .eyebrow{display:flex;align-items:center;gap:11px;color:#92e5d7;font-size:clamp(10px,.86vw,12.5px);letter-spacing:.095em}
 .eyebrow i{display:block;width:24px;height:1px;background:currentColor}
 .hero-name{display:block;font-size:clamp(82px,9.65vw,143px);width:max-content;line-height:.94;font-weight:810;letter-spacing:-.081em;margin:16px 0 20px -.045em;
- background:linear-gradient(108deg,#fff 6%,#f0efff 43%,#b7afff 69%,#a2eced);background-clip:text;color:transparent;padding-right:.075em}
+ background:linear-gradient(108deg,#fff 5%,#f2ddff 38%,#e2b9f4 61%,#9ee6d0 92%);background-clip:text;color:transparent;padding-right:.075em}
 .hero-name em{color:#c1bdff;display:inline-block;font-style:normal;transform:skew(-9deg);margin-inline:.067em .039em}
 @media(forced-colors:active){.hero-name{color:CanvasText}}
 .paper-name{display:block;font-weight:525;font-size:clamp(19px,2.22vw,33px);letter-spacing:-.041em;line-height:1.19}
@@ -193,7 +195,7 @@ footer{background:var(--paper)}
 .primary:hover{background:#fff;transform:translateY(-2px)}
 .secondary{color:#f6f6ff;background:#11162866}
 .secondary:hover{background:#232b48;border-color:#c9cbf4;transform:translateY(-2px)}
-.cinema{position:relative;border-radius:23px;padding:6px;border:1px solid #fff3;box-shadow:0 24px 60px -22px #030714c9,0 0 80px -23px #94b8ff2e;background:linear-gradient(120deg,#e2dfff2d,#e1e4ff09 45%,#a8fff326)}
+.cinema{position:relative;border-radius:23px;padding:6px;border:1px solid #fff4;box-shadow:0 24px 60px -22px #1b103fc9,0 0 80px -23px #dfa9ff38;background:linear-gradient(120deg,#e6c7ff38,#ffffff0d 45%,#9de8d036)}
 .movie{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:17px;isolation:isolate;background:#0d1021}
 #hero-film,#monitor-film{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .sensor,#monitor span{display:flex;align-items:center;gap:7px;position:absolute;z-index:1;left:3%;top:4%;border-radius:6px;

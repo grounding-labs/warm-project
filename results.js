@@ -148,7 +148,7 @@
 
   function bankChart(){
     const rows=[['WARM',85.0,87.5,2.5],['ReCAP',80.5,73.5,-7.0]];
-    return `<div class="web-chart study-chart bank-chart" aria-label="Bank expansion comparison"><div class="chart-head"><div><span class="chart-kicker">Figure 3a</span><h4>Adding experiences changes the policies differently</h4></div><span class="chart-help">Same 200 starts</span></div><div class="slope-list">${rows.map(row=>{const end=row[2];return `<div class="slope-row"><span class="slope-name">${row[0]}</span><div class="slope-line"><span class="slope-point base" style="--point:${row[1]}%"><b>${row[1].toFixed(1)}</b><small>base</small></span><span class="slope-connector" style="--start:${Math.min(row[1],end)}%;--span:${Math.abs(end-row[1])}%"></span><span class="slope-point expanded" style="--point:${end}%"><b>${end.toFixed(1)}</b><small>expanded</small></span></div><strong class="delta ${row[3]<0?'negative':'positive'}">${row[3]>0?'+':''}${row[3].toFixed(1)} pp</strong></div>`;}).join('')}</div><p class="chart-note">WARM moves from 85.0% to 87.5%. ReCAP moves from 80.5% to 73.5%, widening the gap from 4.5 to 14.0 points.</p></div>`;
+    return `<div class="web-chart study-chart bank-chart" aria-label="Bank expansion comparison"><div class="chart-head"><div><span class="chart-kicker">Figure 3A</span><h4>Adding experiences changes the policies differently</h4></div><span class="chart-help">Same 200 starts</span></div><div class="slope-list">${rows.map(row=>{const end=row[2],close=Math.abs(end-row[1])<6;return `<div class="slope-row${close?' slope-row-close':''}"><span class="slope-name">${row[0]}</span><div class="slope-line"><span class="slope-point base" style="--point:${row[1]}%"><b>${row[1].toFixed(1)}</b><small>base</small></span><span class="slope-connector" style="--start:${Math.min(row[1],end)}%;--span:${Math.abs(end-row[1])}%"></span><span class="slope-point expanded" style="--point:${end}%"><b>${end.toFixed(1)}</b><small>expanded</small></span></div><strong class="delta ${row[3]<0?'negative':'positive'}">${row[3]>0?'+':''}${row[3].toFixed(1)} pp</strong></div>`;}).join('')}</div><p class="chart-note">WARM moves from 85.0% to 87.5%. ReCAP moves from 80.5% to 73.5%, widening the gap from 4.5 to 14.0 points.</p></div>`;
   }
 
   function selectionChart(){
@@ -178,14 +178,11 @@
     {tab:'Gate behavior',ref:'Figure C.2',title:'How much does the policy reuse?',body:'The median gate is 0.52 for applicable actions and 0.00 for inapplicable actions when distractors look similar. The same condition rejects 50.5% of inapplicable proposals and 8.3% of applicable ones.',more:'The learned utility improves macro success over constant utility by 0.7 points under normal retrieval, 4.7 under random distractors and 11.3 under similar distractors.',note:'Figure C.2 reports gate medians and rejection rates together with macro success as mean ± sample SD across three seeds.',figures:['gate','adaptive'],chart:'gateAdaptive'}
   ];
 
-  function paperFigures(e){
-    return `<figure class="experiment paper-evidence"><div class="plots">${e.figures.map(key=>`<button class="zoomable" data-fig="${key}" aria-label="Inspect ${esc(e.ref)} ${esc(key)}"><img src="assets/images/${key}.webp" alt="${esc(e.ref)} ${esc(key)} from the WARM paper" loading="lazy"></button>`).join('')}</div><figcaption><b>${esc(e.ref)}</b>${esc(e.note)}</figcaption></figure>`;
-  }
   function study(index){
     const e=evidence[index];
     $$('#study-menu button').forEach((button,i)=>selected(button,index===i));
     const chart=e.chart==='gateAdaptive'?gateChart()+adaptiveChart():chartBuilders[e.chart]();
-    $('#insight').innerHTML=`<div class="finding"><h4>${esc(e.title)}</h4><p>${esc(e.body)}</p><p>${esc(e.more)}</p></div><div class="study-grid"><div class="study-visual">${chart}</div>${paperFigures(e)}</div>`;
+    $('#insight').innerHTML=`<div class="finding"><h4>${esc(e.title)}</h4><p>${esc(e.body)}</p><p>${esc(e.more)}</p></div><div class="study-grid"><div class="study-visual">${chart}</div></div>`;
   }
   evidence.forEach((e,index)=>{
     const button=document.createElement('button');

@@ -111,6 +111,7 @@
     'Both bananas are at the center. Which plate should each return to?',
     'The robot returns each banana to its original plate.'
   ];
+  const sequenceStepMs=2000;
   let interval=0,phase=1;
   function selectPhase(p){
     phase=p;pair.dataset.phase=p;
@@ -131,7 +132,7 @@
     if(interval){endSequence();return;}
     selectPhase(0);
     seq.innerHTML=icon('pause')+'Pause sequence';
-    interval=setInterval(()=>{if(phase===2)endSequence();else selectPhase(phase+1);},2250);
+    interval=setInterval(()=>{if(phase===2)endSequence();else selectPhase(phase+1);},sequenceStepMs);
   };
   $$('.story-tabs button').forEach((btn,i)=>btn.onclick=()=>{endSequence();selectPhase(i)});
   shots.forEach(shot=>shot.onclick=()=>{endSequence();openVideo(0,{table:shot.dataset.layout,view:'ext'});});

@@ -20,7 +20,7 @@ These tokens are sampled from the latest arXiv 16747 figures, especially `fig/ov
 | `--paper-white` | `#FFFFFF` | Figure and card surface |
 | `--page-muted` | `#4B6170` | Body annotations on the light page |
 
-The dark hero and results surfaces derive from the same palette using `#182631`, `#213F55`, `#30224B` and `#F5F7FA` as contrast surfaces. No semantic distinction depends on red and green alone.
+The cover uses an indigo-purple base with blue, mint and orange ambient glows. The light results surface combines lavender, sky and mint washes, while dark mode uses the same hues on deep purple, blue and green surfaces. No semantic distinction depends on red and green alone.
 
 ## Typography
 
@@ -37,7 +37,7 @@ The dark hero and results surfaces derive from the same palette using `#182631`,
 - Core hand-drawn emphasis uses a double stroke with a 2px primary line and a 1px offset echo. The effect is limited to the method and retrieval focal cards.
 - Micro-interactions use 160 to 240ms cubic-bezier transitions. The guided method walkthrough is disabled under `prefers-reduced-motion`.
 - Images outside the first screen are lazy-loaded. Hero videos use poster-first loading and are primed after the initial render.
-- Web-native charts use the paper palette, direct labels, tabular numbers and a compact hover readout. Paper crops remain available as zoomable evidence.
+- Web-native charts use the paper palette, direct labels, tabular numbers and a compact hover readout. Analysis tabs use these redraws without duplicating the paper crops. Photographic and execution-sequence evidence remains available where the web chart cannot preserve the visual evidence, including Figure 4 and the method viewer.
 
 ## Semantic mapping
 
