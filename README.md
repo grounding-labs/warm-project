@@ -22,4 +22,4 @@ The WARM logo comes from the latest paper PDF. Grounding Labs uses the supplied 
 
 The page is intended to be checked at 360, 768, 1280, and 1440 CSS pixels. Keep `prefers-reduced-motion` enabled when checking the reduced-motion path. The repository intentionally does not include datasets, checkpoints, credentials, or runtime outputs.
 
-The final local audit is recorded in `docs/validation.md`. It covers the four viewport checks, keyboard and hover states, the axe scan, and a mobile Lighthouse run with scores of 96 for performance and 100 for accessibility, best practices, and SEO.
+The final local audit is recorded in `docs/validation.md`. It covers the four viewport checks, keyboard and hover states, the axe scan, and a mobile Lighthouse run with scores of 98 for performance and 100 for accessibility, best practices, and SEO.
