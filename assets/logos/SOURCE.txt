@@ -1,0 +1,6 @@
+Source: WARM arXiv project 16747 source archive, assets/logos/grounding_stoat_header.png and grounding_stoat_crawl.png.
+The user-provided directory C:\Users\260010004\Pictures\Grounding见地 was unavailable on this machine, so the paper-provided Grounding Labs stoat asset is used.
+
+
+WARM logo: extracted from the embedded logo object on the latest Inscrive PDF, fileId 389600, SHA-256 a318b29f07eec7cde608b4313b4aa47ce4f0a640510bfb1e03e5fbe9dbaeac63. The cropped PNG and lossless WebP preserve the paper artwork and aspect ratio.
+Delivery copies `warm-paper.webp`, `warm-paper-520.webp`, `warm-paper-1024.webp` and `warm-favicon.png` are resized from the same extracted artwork. The PNG source `warm-paper.png` is retained for provenance and is not used as a page delivery asset.

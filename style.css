@@ -1,19 +1,19 @@
 @font-face{font-family:DM;src:url('assets/fonts/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 @font-face{font-family:Geist;src:url('assets/fonts/geist-mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{
- --paper:#f4f6fb;--surface:#fff;--ink:#16192e;--muted:#535d74;--soft:#616c85;--line:#dde1ed;
- --subtle:#e9edf6;--faint:#f8f9fc;--light:#eeebff;--dot:#c1c4d4;
- --accent:#7255df;--rust:#5b41c1;--mint:#097367;--header:#0b1021ef;
+ --paper:#f7f5fc;--surface:#fff;--ink:#24313c;--muted:#4b6170;--soft:#718291;--line:#d9e1e7;
+ --subtle:#edf3f5;--faint:#fbfcfd;--light:#eee8fb;--dot:#aebcc7;
+ --accent:#63449a;--rust:#63449a;--mint:#33886e;--header:#24313cef;
  --shadow:0 2px 5px #16214903,0 17px 45px -24px #25306f30;
 
- --mono:Geist,monospace;--font:DM,'Helvetica Neue',Arial,sans-serif;
+ --mono:Geist,monospace;--font:DM,'Noto Sans CJK SC','Microsoft YaHei','Helvetica Neue',Arial,sans-serif;--display:Georgia,'Times New Roman','Noto Serif CJK SC',serif;
  --width:min(87%,1260px);--nav:72px;
  --easing:cubic-bezier(.2,.72,.26,1);
  color-scheme:light
 }
 :root[data-theme=dark]{
- color-scheme:dark;--paper:#0e1322;--surface:#151b2e;--ink:#f4f5ff;--muted:#bbc2d8;--soft:#acb5d0;--line:#2d3650;
- --subtle:#282f46;--faint:#1b2237;--light:#2b264b;--dot:#53597c;--accent:#b3a5ff;--rust:#b8aaff;--mint:#78e2cc;
+ color-scheme:dark;--paper:#101923;--surface:#17232d;--ink:#f4f7f8;--muted:#bdc9cf;--soft:#9eafb9;--line:#30434e;
+ --subtle:#21333d;--faint:#1c2b35;--light:#302448;--dot:#617783;--accent:#c6a9e8;--rust:#c6a9e8;--mint:#74d7bb;
 
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -225,9 +225,9 @@ footer{background:var(--paper)}
 .ribbon a:hover .ico{transform:translate(2px,-2px)}
 .ribbon a:hover,.ribbon a:hover .ico{color:#92f1e2}
 @media(prefers-reduced-motion:no-preference){
- .intro>*{animation:enter .68s var(--easing) backwards}
- .intro h1{animation-delay:.06s}.intro .pitch{animation-delay:.13s}.intro .actions{animation-delay:.19s}
- .cinema{animation:enter .82s .05s backwards var(--easing)}
+ .intro>*{animation:enter .22s var(--easing) backwards}
+ .intro h1{animation-delay:.04s}.intro .pitch{animation-delay:.08s}.intro .actions{animation-delay:.12s}
+ .cinema{animation:enter .24s .04s backwards var(--easing)}
  .waiting{opacity:0;transform:translateY(17px);transition:opacity .58s var(--easing),transform .68s var(--easing)}
  .waiting.arrived,.waiting:focus-within{opacity:1;transform:none}
  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}

@@ -2,7 +2,7 @@
 (()=>{
   const main=$('#hero-film'), inset=$('#monitor-film'), motion=$('#hero-motion');
   const marks=[0,13,33,39,45],rail=$('.chapter-rail');
-  let heroActive=false,wantPlay=!reduced.matches&&!dataSaver;
+  let heroActive=false,wantPlay=!reduced.matches&&!dataSaver,mediaReady=false;
   let lastIndex=-1;
   tasks.forEach((task,i)=>{
     const b=document.createElement('button');
@@ -37,9 +37,17 @@
     const off=main.paused;
     motion.innerHTML=icon(off?'play':'pause');label(motion,off?'Play highlights':'Pause highlights');
   }
+  function primeHeroMedia(){
+    if(mediaReady||reduced.matches||dataSaver)return;
+    mediaReady=true;
+    [main,inset].forEach(video=>{
+      if(video.dataset.src){video.src=video.dataset.src;video.load();}
+    });
+    sync();
+  }
   function sync(){
     const go=wantPlay&&heroActive&&!blocked();
-    if(go){
+    if(go&&mediaReady){
       main.muted=inset.muted=true;
       main.play().then(()=>{if(!main.paused)inset.play().catch(()=>{});}).catch(()=>{if(main.paused&&heroActive&&!blocked()){wantPlay=false;showState();}});
     }else{main.pause();inset.pause();}
@@ -51,13 +59,14 @@
   main.addEventListener('pause',showState);
   main.addEventListener('waiting',()=>inset.pause());
   main.addEventListener('playing',()=>{align();inset.play().catch(()=>{})});
-  motion.onclick=()=>{wantPlay=main.paused;sync()};
+  motion.onclick=()=>{wantPlay=main.paused;if(!mediaReady)primeHeroMedia();else sync()};
   $('#enlarge').onclick=()=>openVideo(-1,{time:main.currentTime});
   $('#monitor').onclick=()=>openVideo(-1,{view:'wrist',time:main.currentTime});
   new IntersectionObserver(([e])=>{heroActive=e.isIntersecting;sync()},{threshold:.06}).observe($('.cinema'));
   document.addEventListener('visibilitychange',sync);
   document.addEventListener('overlaychange',sync);
   reduced.addEventListener('change',()=>{wantPlay=!reduced.matches;sync()});
+  window.setTimeout(primeHeroMedia,2500);
   updateTime();showState();
 
   // Low-contrast paths in the page background are decorative. Robot footage stays unobstructed.
@@ -131,13 +140,14 @@
   const figures={
     architecture:['Figure 2','WARM architecture','The same forecast guides retrieval and action selection. A single gate scales how much of the selected motion enters both inputs to the action decoder.'],
     overview:['Figure 1','Experience reuse in a world action model','Changing the pickup changes the correct return. The policy uses history to search for a suitable action and predict how well it will work in the current scene. Each radar axis is scaled to the best score for that task.'],
-    read_mask:['Figure 5','Two reads of the same episode','WARM first reads the episode without seeing any candidate. The second read adds the selected event. The difference between these reads isolates the information supplied by that event.'],
-    physical_scenarios:['Figure 9','Executed and retrieved motions'],
+    read_mask:['Figure A.1','Two reads of the same episode','WARM first reads the episode without seeing any candidate. The second read adds the selected event. The difference between these reads isolates the information supplied by that event.'],
+    physical_scenarios:['Figure C.3','Executed and retrieved motions'],
+    real_world:['Figure 4','Simulation examples and real-robot performance','Two successful simulation sequences, two real-robot sequences and the successful-trial summary for four physical tasks.'],
     bank_composition:['Figure 3','Changing the demonstration bank'],
-    selection_progress:['Figure 6','Action selection and refinement'],
-    retrieval_robustness:['Figure 7','Robustness to misleading events'],
-    gate:['Figure 8a','Gate by proposal applicability'],
-    adaptive:['Figure 8b','Learned versus constant utility']
+    selection_progress:['Figure B.1','Action selection and refinement'],
+    retrieval_robustness:['Figure C.1','Robustness to misleading events'],
+    gate:['Figure C.2a','Gate by proposal applicability'],
+    adaptive:['Figure C.2b','Learned versus constant utility']
   };
   // Percentages refer to the original four labeled regions of Figure 2.
   const tour=[

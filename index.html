@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d1120">
+  <meta name="theme-color" content="#24313c">
   <meta name="color-scheme" content="light dark">
   <title>WARM — Learning Which Experiences to Reuse in World Action Models</title>
   <meta name="description" content="Watch WARM use the history of a task to choose past actions, predict their effects and decide how much to reuse. Real robot demos, an interactive method walkthrough and results.">
@@ -11,19 +11,27 @@
   <meta property="og:description" content="How does a robot know which plate to return a banana to? See WARM in action.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://grounding-labs.github.io/warm-project/">
-  <meta property="og:image" content="https://grounding-labs.github.io/warm-project/assets/images/warm-reel.jpg">
+  <meta property="og:image" content="https://grounding-labs.github.io/warm-project/assets/warm-share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="WARM on a real robot, with synchronized external and wrist views of the return-to-plate task.">
+  <meta property="og:image:alt" content="WARM project page with the paper wordmark and effect-guided action recall."
+  >
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./assets/mark.svg?v=2" type="image/svg+xml">
+  <meta name="twitter:title" content="WARM — Learning Which Experiences to Reuse in World Action Models">
+  <meta name="twitter:description" content="Effect-guided action recall for world action models, evaluated in simulation and on a real robot.">
+  <meta name="twitter:image" content="https://grounding-labs.github.io/warm-project/assets/warm-share.png">
+  <meta name="twitter:image:alt" content="WARM paper logo with an effect-aware memory tagline.">
+  <meta property="og:site_name" content="WARM project">
+  <link rel="canonical" href="https://grounding-labs.github.io/warm-project/">
+  <link rel="icon" href="./assets/logos/warm-favicon.png?v=1" type="image/png">
   <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=2">
-  <link rel="stylesheet" href="./sections.css?v=3">
-  <script defer src="./app.js?v=2"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./sections.css?v=5">
+  <script defer src="./data.js?v=1"></script>
+  <script defer src="./app.js?v=3"></script>
   <script defer src="./method.js?v=2"></script>
-  <script defer src="./results.js?v=7"></script>
-  <script defer src="./exhibits.js?v=5"></script>
+  <script defer src="./results.js?v=8"></script>
+  <script defer src="./exhibits.js?v=6"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
@@ -47,9 +55,7 @@
   <a class="skip" href="#demos">Skip to demonstrations</a>
   <header id="mast">
     <div class="wrap nav-shell">
-      <a class="brand" href="#overview" aria-label="WARM">
-        <img src="assets/mark.svg?v=2" alt="" width="38" height="32">WARM
-      </a>
+      <a class="brand" href="#overview" aria-label="WARM"><img class="warm-brand-image" src="assets/logos/warm-paper-520.webp" srcset="assets/logos/warm-paper-520.webp 520w, assets/logos/warm-paper-1024.webp 1024w" sizes="76px" alt="WARM" width="2116" height="669"></a>
       <nav id="nav" aria-label="Project">
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#demos">Demos</a>
@@ -71,7 +77,7 @@
       <div class="wrap hero-content">
         <div class="intro">
           <p class="eyebrow"><i></i> World–Action–Retrospection Model</p>
-          <h1 id="paper-title"><span class="hero-name">WA<em>R</em>M</span>
+          <h1 id="paper-title"><img class="hero-logo" src="assets/logos/warm-paper-520.webp" srcset="assets/logos/warm-paper-520.webp 520w, assets/logos/warm-paper-1024.webp 1024w, assets/logos/warm-paper.webp 2116w" sizes="clamp(230px,31vw,375px)" fetchpriority="high" decoding="async" alt="WARM" width="2116" height="669">
             <span class="paper-name"><span>Learning Which Experiences</span> <span>to Reuse in World Action Models</span></span>
           </h1>
           <p class="pitch">Two scenes can look the same and call for different actions. WARM uses the history of a task to predict what should change, find a useful motion and decide how much to reuse.</p>
@@ -79,13 +85,14 @@
             <button class="primary" id="watch"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>Watch reel<span class="runtime">0:45</span></button>
             <a class="secondary" href="#method">Explore method<svg aria-hidden="true" class="ico down"><use href="#arrow"/></svg></a>
           </div>
+          <p class="hero-byline"><span>Wenzhan Li · Haomin Zuo · Zijie Zheng · Zijian Liang · Zhanhong Tan · Yujie Chen · Ruimao Zhang · Yulan Guo</span><span>Sun Yat-sen University · Shenzhen Loop Area Institute · Yuling Technology · Tsinghua University · ETH Zurich</span></p>
         </div>
         <div class="cinema" aria-label="Real robot highlight reel" role="group">
           <div class="movie">
-            <video id="hero-film" src="assets/video/reel.mp4" poster="assets/images/plate.jpg" playsinline muted loop preload="metadata" aria-label="External camera, four real-world robot tasks at eight times speed"></video>
+      <video id="hero-film" data-src="assets/video/reel.mp4" poster="assets/images/plate.jpg" playsinline muted loop preload="none" aria-label="External camera, four real-world robot tasks at eight times speed"></video>
             <span class="sensor"><i></i> External <span>· 8×</span></span>
             <button id="monitor" aria-label="Open a full-size wrist view at this moment" title="Open wrist view">
-              <video id="monitor-film" muted playsinline loop preload="metadata" src="assets/video/monitor.mp4" poster="assets/images/monitor.jpg" aria-hidden="true"></video>
+              <video id="monitor-film" data-src="assets/video/monitor.mp4" muted playsinline loop preload="none" poster="assets/images/monitor.jpg" aria-hidden="true"></video>
               <span>Wrist <svg class="ico"><use href="#diagonal"/></svg></span>
             </button>
             <div class="movie-overlay">
@@ -104,6 +111,18 @@
         <a href="#results" data-eval="0"><strong>63<span>/80</span></strong><span>Real robot<small>Successful trials</small></span><svg class="ico"><use href="#diagonal"/></svg></a>
         <a href="#results" data-eval="1"><strong>86.6<span>%</span></strong><span>RMBench<small>9 memory tasks</small></span><svg class="ico"><use href="#diagonal"/></svg></a>
         <a href="#results" data-eval="2"><strong>99.3<span>%</span></strong><span>LIBERO<small>40 manipulation tasks</small></span><svg class="ico"><use href="#diagonal"/></svg></a>
+      </div>
+    </section>
+    <section class="credits" aria-labelledby="credits-title">
+      <div class="wrap credits-inner">
+        <div class="credits-copy">
+          <p class="kicker"><span>Authors</span> WARM project</p>
+          <h2 id="credits-title">Built at the intersection of memory and action.</h2>
+          <p class="credits-names"><b>Wenzhan Li</b><sup>1,2,*†</sup> · Haomin Zuo<sup>1,*</sup> · Zijie Zheng<sup>3</sup> · Zijian Liang<sup>3,4</sup> · Zhanhong Tan<sup>4</sup> · Yujie Chen<sup>5</sup> · Ruimao Zhang<sup>1</sup> · Yulan Guo<sup>1,#</sup></p>
+          <p class="credits-affiliations"><sup>1</sup> Sun Yat-sen University · <sup>2</sup> Shenzhen Loop Area Institute · <sup>3</sup> Yuling Technology · <sup>4</sup> Tsinghua University · <sup>5</sup> ETH Zurich</p>
+          <p class="credits-note">* Equal contribution · † Project leader · # Corresponding author</p>
+        </div>
+        <div class="stoat-lockup"><img src="assets/logos/grounding-stoat-header.webp" alt="Grounding Labs stoat logo" width="440" height="174" loading="lazy"><span>Grounding Labs</span></div>
       </div>
     </section>
     <section class="block demos" id="demos" aria-labelledby="demo-title">
@@ -147,11 +166,11 @@
         <details class="fold" id="events">
           <summary><svg class="ico"><use href="#layers"/></svg>What did the robot retrieve during these tasks?<svg class="ico"><use href="#plus"/></svg></summary>
           <div class="recall-pair">
-            <div><p class="kicker">Figure 9 · Real robot</p><h4>A familiar grasp can serve a different goal.</h4>
+            <div><p class="kicker">Figure C.3 · Real robot</p><h4>A familiar grasp can serve a different goal.</h4>
               <p>A demonstration of putting a banana in a box can teach the robot how to pick it up. In Return to Plate, the current episode supplies a different destination.</p>
               <p>Each row pairs an execution with a recalled event from another task. Read the two timelines independently. The underlines mark the frames shown in the wrist close-ups.</p>
             </div>
-            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure 9"><img loading="lazy" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/physical_scenarios.webp" width="2650" height="2127"></button>
+            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure C.3"><img loading="lazy" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/physical_scenarios.webp" width="1447" height="1120"></button>
           </div>
         </details>
       </div>
@@ -174,7 +193,7 @@
             <button class="text-link" id="see-figure" aria-label="Enlarge diagram"><svg class="ico"><use href="#expand"/></svg><span>Enlarge</span></button>
           </div>
           <figure class="original" id="original">
-            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" src="assets/images/architecture.webp" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
+            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" src="assets/images/architecture-720.webp" srcset="assets/images/architecture-720.webp 720w, assets/images/architecture.webp 1447w" sizes="(max-width: 760px) 92vw, 587px" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
             <figcaption>
               <span id="figure-note" aria-live="polite" aria-atomic="true"></span>
               <span id="guide-actions">
@@ -216,6 +235,11 @@
         <div class="metrics" id="metrics" role="group" aria-label="Choose an evaluation"></div>
         <div id="result-panel" aria-live="polite"></div>
         <div class="score-sheet" id="breakdown"></div>
+        <figure class="paper-result-figure">
+          <div class="figure-toolbar"><span><b>Figure 4</b> Simulation examples and physical performance</span><button class="text-link zoomable-trigger" data-fig="real_world" aria-label="Open Figure 4"><svg class="ico"><use href="#expand"/></svg>Open paper figure</button></div>
+          <button class="zoomable" data-fig="real_world" aria-label="Enlarge Figure 4, simulation examples and real robot performance"><img src="assets/images/real_world.webp" alt="Figure 4 from the paper showing two simulation sequences, two real-robot sequences and successful trials on four tasks." width="1447" height="1120" loading="lazy"></button>
+          <figcaption>Static evidence follows the arXiv 16747 figure. The interactive charts above expose the same benchmark values in a screen-native format.</figcaption>
+        </figure>
       </div>
     </section>
     <section id="analysis" class="block analysis-section" aria-labelledby="analysis-title">
@@ -240,7 +264,7 @@
     </section>
 
   </main>
-  <footer><div class="wrap"><a class="brand" href="#overview"><img src="assets/mark.svg?v=2" width="38" height="32" alt="">WARM</a><span>World–Action–Retrospection Model</span>
+  <footer><div class="wrap"><a class="brand" href="#overview" aria-label="WARM"><img class="warm-brand-image" src="assets/logos/warm-paper-520.webp" srcset="assets/logos/warm-paper-520.webp 520w, assets/logos/warm-paper-1024.webp 1024w" sizes="78px" alt="WARM" width="2116" height="669"></a><span>World–Action–Retrospection Model</span><span class="footer-lab"><img src="assets/logos/grounding-stoat-header-light.webp" alt="Grounding Labs stoat logo" width="160" height="63" loading="lazy"> Grounding Labs</span>
     <a href="#overview" class="back"><span>Back to top</span><svg class="ico up"><use href="#arrow"/></svg></a></div>
   </footer>
   <dialog id="player" aria-labelledby="clip-title">
@@ -272,7 +296,7 @@
       <button id="magnify" class="text-link"><svg class="ico"><use href="#expand"/></svg><span>Zoom in</span></button>
       <button class="round outline" data-dismiss aria-label="Close diagram"><svg class="ico"><use href="#close"/></svg></button>
     </div>
-    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." data-src="assets/images/architecture.webp"></div>
+    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." src="assets/images/architecture-720.webp" data-src="assets/images/architecture.webp"></div>
   </dialog>
   <noscript>Enable JavaScript to use the video player and the interactive figures.</noscript>
 </body>
