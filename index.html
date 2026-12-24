@@ -23,15 +23,16 @@
   <meta name="twitter:image:alt" content="WARM paper logo with an effect-aware memory tagline.">
   <meta property="og:site_name" content="WARM project">
   <link rel="canonical" href="https://grounding-labs.github.io/warm-project/">
-  <link rel="icon" href="./assets/logos/warm-favicon.png?v=1" type="image/png">
+  <link rel="icon" href="./assets/logos/warm-r-favicon.png?v=2" type="image/png">
   <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/logos/warm-paper-520.webp" as="image" imagesrcset="./assets/logos/warm-paper-520.webp 520w, ./assets/logos/warm-paper-1024.webp 1024w" imagesizes="clamp(230px,31vw,375px)" fetchpriority="high">
   <link rel="stylesheet" href="./style.css?v=5">
-  <link rel="stylesheet" href="./sections.css?v=7">
+  <link rel="stylesheet" href="./sections.css?v=8">
   <script defer src="./data.js?v=1"></script>
-  <script defer src="./app.js?v=3"></script>
+  <script defer src="./app.js?v=4"></script>
   <script defer src="./method.js?v=2"></script>
-  <script defer src="./results.js?v=9"></script>
-  <script defer src="./exhibits.js?v=7"></script>
+  <script defer src="./results.js?v=10"></script>
+  <script defer src="./exhibits.js?v=8"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
@@ -195,7 +196,7 @@
               <p>A demonstration of putting a banana in a box can teach the robot how to pick it up. In Return to Plate, the current episode supplies a different destination.</p>
               <p>Each row pairs an execution with a recalled event from another task. Read the two timelines independently. The underlines mark the frames shown in the wrist close-ups.</p>
             </div>
-            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure C.3"><img loading="lazy" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/physical_scenarios.webp" width="1447" height="1120"></button>
+            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure C.3"><img loading="lazy" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/vector/physical_scenarios.svg" width="486" height="390"></button>
           </div>
         </details>
       </div>
@@ -218,7 +219,7 @@
             <button class="text-link" id="see-figure" aria-label="Enlarge diagram"><svg class="ico"><use href="#expand"/></svg><span>Enlarge</span></button>
           </div>
           <figure class="original" id="original">
-            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" src="assets/images/architecture-720.webp" srcset="assets/images/architecture-720.webp 720w, assets/images/architecture.webp 1447w" sizes="(max-width: 760px) 92vw, 587px" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
+            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg" width="486" height="267" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
             <figcaption>
               <span id="figure-note" aria-live="polite" aria-atomic="true"></span>
               <span id="guide-actions">
@@ -261,9 +262,9 @@
         <div id="result-panel" aria-live="polite"></div>
         <div class="score-sheet" id="breakdown"></div>
         <figure class="paper-result-figure">
-          <div class="figure-toolbar"><span><b>Figure 4</b> Simulation examples and physical performance</span><button class="text-link zoomable-trigger" data-fig="real_world" aria-label="Open Figure 4"><svg class="ico"><use href="#expand"/></svg>Open paper figure</button></div>
-          <button class="zoomable" data-fig="real_world" aria-label="Enlarge Figure 4, simulation examples and real robot performance"><img src="assets/images/real_world.webp" alt="Figure 4 from the paper showing two simulation sequences, two real-robot sequences and successful trials on four tasks." width="1447" height="1120" loading="lazy"></button>
-          <figcaption>Static evidence follows the arXiv 16747 figure. The interactive charts above expose the same benchmark values in a screen-native format.</figcaption>
+          <div class="figure-toolbar"><span><b>Figure 4</b> Simulation and physical execution sequences</span><button class="text-link zoomable-trigger" data-fig="real_world_sequences" aria-label="Open Figure 4 execution sequences"><svg class="ico"><use href="#expand"/></svg>Open sequence figure</button></div>
+          <button class="zoomable" data-fig="real_world_sequences" aria-label="Enlarge Figure 4 simulation and real robot execution sequences"><img src="assets/images/vector/real_world.svg" alt="Simulation and real-robot execution sequences with retrieved-event context and wrist close-ups." width="486" height="281" loading="lazy"></button>
+          <figcaption>Only the simulation and physical execution sequences remain here. The success totals are presented once in the screen-native chart above.</figcaption>
         </figure>
       </div>
     </section>
@@ -321,7 +322,7 @@
       <button id="magnify" class="text-link"><svg class="ico"><use href="#expand"/></svg><span>Zoom in</span></button>
       <button class="round outline" data-dismiss aria-label="Close diagram"><svg class="ico"><use href="#close"/></svg></button>
     </div>
-    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." src="assets/images/architecture-720.webp" data-src="assets/images/architecture.webp"></div>
+    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg"></div>
   </dialog>
   <noscript>Enable JavaScript to use the video player and the interactive figures.</noscript>
 </body>

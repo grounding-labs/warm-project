@@ -144,6 +144,7 @@
     read_mask:['Figure A.1','Two reads of the same episode','WARM first reads the episode without seeing any candidate. The second read adds the selected event. The difference between these reads isolates the information supplied by that event.'],
     physical_scenarios:['Figure C.3','Executed and retrieved motions'],
     real_world:['Figure 4','Simulation examples and real-robot performance','Two successful simulation sequences, two real-robot sequences and the successful-trial summary for four physical tasks.'],
+    real_world_sequences:['Figure 4','Simulation and physical execution sequences','The sequence panels show two successful simulation runs and two successful physical runs with retrieved-event context and wrist close-ups.'],
     bank_composition:['Figure 3','Changing the demonstration bank'],
     selection_progress:['Figure B.1','Action selection and refinement'],
     retrieval_robustness:['Figure C.1','Robustness to misleading events'],
@@ -211,8 +212,22 @@
   document.addEventListener('overlaychange',timerForGuide);
   document.addEventListener('visibilitychange',timerForGuide);
 
-  let figKey='architecture';
-  const figureSource=key=>'assets/images/'+key+'.webp'+(key==='overview'?'?v=5':'');
+  let figKey='architecture',firstInline=true;
+  const vectorFigureNames={architecture:'architecture',overview:'overview',read_mask:'read_mask',physical_scenarios:'physical_scenarios',real_world:'real_world',real_world_sequences:'real_world'};
+  const figureSource=key=>vectorFigureNames[key]?`assets/images/vector/${vectorFigureNames[key]}.svg`:'assets/images/'+key+'.webp'+(key==='overview'?'?v=5':'');
+  const inlineFigureSource={
+    architecture:{src:'assets/images/vector/architecture.svg'},
+    overview:{src:'assets/images/vector/overview.svg'},
+    read_mask:{src:'assets/images/vector/read_mask.svg'}
+  };
+  function setInlineFigureSource(img,key){
+    const source=inlineFigureSource[key]||{src:figureSource(key)};
+    img.loading='eager';
+    img.src=source.src;
+    img.dataset.vectorLoaded='true';
+    if(source.srcset){img.srcset=source.srcset;img.sizes=source.sizes||'';}
+    else{img.removeAttribute('srcset');img.removeAttribute('sizes');}
+  }
   function showFig(key,src){
     const dest=zoomArea.querySelector('img'),info=figures[key];
     dest.alt=info[2]||info[1];dest.src=src||figureSource(key);
@@ -223,13 +238,37 @@
     finishGuide();guideBox.hidden=key!=='architecture';figKey=key;
     $$('#model-tabs button').forEach(b=>selected(b,key===b.dataset.figure));
     const img=$('#diagram-image img'),info=figures[key];
-    if(key!=='architecture'||img.dataset.active)img.src=figureSource(key);
+    const skipInitialArchitecture=firstInline&&key==='architecture'&&!img.dataset.vectorLoaded;
+    if(!skipInitialArchitecture)setInlineFigureSource(img,key);
     img.dataset.active=key;
+    firstInline=false;
     img.alt=info[2];
     describe(info[0],info[2]);
     if(!reduced.matches)img.animate([{opacity:.2},{opacity:1}],{duration:340,easing:'ease-out'});
   }
   $$('#model-tabs button').forEach(b=>b.onclick=()=>inlineFig(b.dataset.figure));
+  $$('details').forEach(details=>details.addEventListener('toggle',()=>{
+    if(details.open)details.querySelectorAll('img[loading="lazy"]').forEach(img=>{img.loading='eager';});
+  }));
+  const vectorLoader=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.loading='eager';vectorLoader.unobserve(entry.target);}
+  }),{rootMargin:'900px 0px'});
+  $$('img[src$=".svg"][loading="lazy"]').forEach(img=>vectorLoader.observe(img));
+  const primeVectorImages=()=>$$('img[src$=".svg"][loading="lazy"]').forEach(img=>{
+    const rect=img.getBoundingClientRect();
+    if(rect.top<innerHeight+900&&rect.bottom>-900)img.loading='eager';
+  });
+  addEventListener('scroll',primeVectorImages,{passive:true});
+  addEventListener('resize',primeVectorImages);
+  const methodLoader=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting)){
+      const img=$('#diagram-image img');
+      setInlineFigureSource(img,figKey);
+      img.dataset.active=figKey;
+      methodLoader.disconnect();
+    }
+  },{rootMargin:'900px 0px'});
+  methodLoader.observe($('#original'));
   $('#see-figure').onclick=$('#diagram-image').onclick=()=>showFig(figKey);
   document.addEventListener('click',e=>{
     const fig=e.target.closest('[data-fig]');if(fig)showFig(fig.dataset.fig,fig.closest('.plots')?fig.querySelector('img')?.src:null);

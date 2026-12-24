@@ -79,11 +79,12 @@
     $$('.metric').forEach((button,i)=>selected(button,index===i));
     const panel=$('#result-panel');
     const lead=index===0?'Each physical task has 20 trials per method. WARM uses the history of the episode to choose the destination before it reuses a motion.':index===1?'The nine-task benchmark reports task success, with the four M(n) tasks requiring several past observations.':'LIBERO reports 50 rollouts for each of 40 tasks under one policy per control interface.';
-    panel.innerHTML=`<div class="result-intro"><div class="analysis"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p><p class="source-line">${esc(s.source)}</p></div><div class="result-callout"><span>Paper result</span><strong>${esc(s.value)}${esc(s.unit)}</strong><small>${esc(s.note)}</small></div></div><p class="result-context">${esc(lead)}</p>${benchmarkChart(s,index)}`;
+    panel.innerHTML=`<div class="result-intro"><div class="analysis"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p><p class="source-line">${esc(s.source)}</p></div><div class="result-callout"><span>Paper result</span><strong>${esc(s.value)}${esc(s.unit)}</strong><small>${esc(s.note)}</small></div><p class="result-context">${esc(lead)}</p></div>${benchmarkChart(s,index)}`;
     const rows=s.rows.map(row=>[row[0],...row.slice(2),row[1]]);
     const detail=index===0?'Each task has 20 trials per method.':index===1?'100 rollouts per task. M(1) covers the first five tasks and M(n) covers the four history-dependent tasks. A dash marks an unreported score.':'Each suite covers ten tasks with 50 rollouts each. Reference methods follow their published protocols.';
     const sheet=$('#breakdown');
-    sheet.innerHTML=table(tableRefs[index], [...s.columns,index===0?'Total':'Mean'], rows,index===0?'Successful trials':'Success rate (%)',{highlight:0})+`<div class="data-note"><span>${esc(detail)} Bold values mark the best score, including ties.</span><span class="scroll-note">Scroll for more →</span></div>`;
+    sheet.hidden=index===0;
+    sheet.innerHTML=index===0?'':table(tableRefs[index], [...s.columns,index===0?'Total':'Mean'], rows,index===0?'Successful trials':'Success rate (%)',{highlight:0})+`<div class="data-note"><span>${esc(detail)} Bold values mark the best score, including ties.</span><span class="scroll-note">Scroll for more →</span></div>`;
     sheet.dataset.study=index;
     noteOverflow(sheet);
   }
@@ -162,12 +163,14 @@
 
   function gateChart(){
     const rows=[['Normal',.54,.03],['Random',.46,0],['Similar',.52,0]];
-    return `<div class="web-chart study-chart gate-chart" aria-label="Gate medians by proposal applicability"><div class="chart-head"><div><span class="chart-kicker">Figure C.2</span><h4>The gate separates useful from unsuitable actions</h4></div><span class="chart-help">Median gate value</span></div><div class="gate-groups">${rows.map(row=>`<div class="gate-group"><h5>${row[0]}</h5><div class="gate-bars"><span class="gate-bar applicable" data-tip="${row[0]} · applicable median · ${row[1].toFixed(2)}" style="--bar-height:${row[1]*100}%"><i></i><b>${row[1].toFixed(2)}</b><small>applicable</small></span><span class="gate-bar inapplicable" data-tip="${row[0]} · inapplicable median · ${row[2].toFixed(2)}" style="--bar-height:${row[2]*100}%"><i></i><b>${row[2].toFixed(2)}</b><small>inapplicable</small></span></div></div>`).join('')}</div><div class="chart-note"><b>50.5%</b> of unsuitable actions are rejected under similar distractors, while 8.3% of applicable actions are rejected.</div></div>`;
+    return `<div class="web-chart study-chart gate-chart" aria-label="Gate medians by proposal applicability"><div class="chart-head"><div><span class="chart-kicker">Figure C.2</span><h4>The gate separates useful from unsuitable actions</h4></div><span class="chart-help">Median gate value</span></div><div class="gate-groups">${rows.map(row=>`<div class="gate-group"><h5>${row[0]}</h5><div class="gate-bars"><span class="gate-bar applicable" data-tip="${row[0]} · applicable median · ${row[1].toFixed(2)}" style="--bar-height:${row[1]*100}%"><i></i><b>${row[1].toFixed(2)}</b><small>applicable</small></span><span class="gate-bar inapplicable" data-tip="${row[0]} · inapplicable median · ${row[2].toFixed(2)}" style="--bar-height:${row[2]*100}%"><i></i><b>${row[2].toFixed(2)}</b><small aria-label="inapplicable">in-<br>applicable</small></span></div></div>`).join('')}</div><div class="chart-note"><b>50.5%</b> of unsuitable actions are rejected under similar distractors, while 8.3% of applicable actions are rejected.</div></div>`;
   }
 
   function adaptiveChart(){
     const rows=[['Normal',95.8,95.2,.7],['Random',90.3,85.7,4.7],['Similar',85.3,74.0,11.3]];
-    return `<div class="web-chart study-chart adaptive-chart" aria-label="Learned and constant utility comparison"><div class="chart-head"><div><span class="chart-kicker">Figure C.2</span><h4>Learned reliance matters most when retrieval is hard</h4></div><span class="chart-help">Macro success (%)</span></div><div class="adaptive-rows">${rows.map(row=>`<div class="adaptive-row"><span>${row[0]}</span><div class="adaptive-track"><span class="adaptive-bar learned" data-tip="Learned utility · ${row[0]} · ${row[1].toFixed(1)}%" style="--bar-width:${row[1]}%"><i></i><b>${row[1].toFixed(1)}</b></span><span class="adaptive-bar constant" data-tip="Constant utility · ${row[0]} · ${row[2].toFixed(1)}%" style="--bar-width:${row[2]}%"><i></i><b>${row[2].toFixed(1)}</b></span></div><strong>+${row[3].toFixed(1)} pp</strong></div>`).join('')}</div><div class="chart-legend"><span><i style="background:${palette.warm}"></i>Learned utility</span><span><i style="background:${palette.orange}"></i>Constant utility</span><span class="chart-footnote">Similar-distractor gap: 11.3 points.</span></div></div>`;
+    const windowStart=50,windowSpan=50;
+    const shown=value=>Math.max(0,Math.min(100,(value-windowStart)/windowSpan*100));
+    return `<div class="web-chart study-chart adaptive-chart" aria-label="Learned and constant utility comparison, success rate shown from 50 to 100 percent"><div class="chart-head"><div><span class="chart-kicker">Figure C.2</span><h4>Learned reliance matters most when retrieval is hard</h4></div><span class="chart-help">Success rate · 50–100%</span></div><div class="adaptive-scale" aria-hidden="true"><span>50</span><span>75</span><span>100</span></div><div class="adaptive-rows">${rows.map(row=>`<div class="adaptive-row"><span>${row[0]}</span><div class="adaptive-track"><span class="adaptive-bar learned" data-tip="Learned utility · ${row[0]} · ${row[1].toFixed(1)}%" style="--bar-width:${shown(row[1])}%"><i></i><b>${row[1].toFixed(1)}</b></span><span class="adaptive-bar constant" data-tip="Constant utility · ${row[0]} · ${row[2].toFixed(1)}%" style="--bar-width:${shown(row[2])}%"><i></i><b>${row[2].toFixed(1)}</b></span></div><strong>+${row[3].toFixed(1)} pp</strong></div>`).join('')}</div><div class="chart-legend"><span><i style="background:${palette.warm}"></i>Learned utility</span><span><i style="background:${palette.orange}"></i>Constant utility</span><span class="chart-footnote">Similar-distractor gap: 11.3 points.</span></div></div>`;
   }
 
   const chartBuilders={bank:bankChart,selection:selectionChart,retrieval:retrievalChart,gate:gateChart,adaptive:adaptiveChart};
@@ -181,8 +184,10 @@
   function study(index){
     const e=evidence[index];
     $$('#study-menu button').forEach((button,i)=>selected(button,index===i));
-    const chart=e.chart==='gateAdaptive'?gateChart()+adaptiveChart():chartBuilders[e.chart]();
-    $('#insight').innerHTML=`<div class="finding"><h4>${esc(e.title)}</h4><p>${esc(e.body)}</p><p>${esc(e.more)}</p></div><div class="study-grid"><div class="study-visual">${chart}</div></div>`;
+    const gate=e.chart==='gateAdaptive';
+    $('#insight').classList.toggle('gate-study',gate);
+    const chart=gate?gateChart()+adaptiveChart():chartBuilders[e.chart]();
+    $('#insight').innerHTML=`<div class="finding"><h4>${esc(e.title)}</h4><p>${esc(e.body)}</p><p>${esc(e.more)}</p></div><div class="study-grid${gate?' gate-grid':''}"><div class="study-visual">${chart}</div></div>`;
   }
   evidence.forEach((e,index)=>{
     const button=document.createElement('button');
