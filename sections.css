@@ -549,8 +549,6 @@ h1,h2,h3,h4,h5,.hero-name,.paper-name,.warm-wordmark{font-family:var(--display)}
 .hero-name{font-weight:700;letter-spacing:-.075em;background:none;color:#fff;padding-right:0}
 .hero-name em{color:#c6a9e8;font-style:italic;transform:none;margin-inline:0}
 .paper-name{font-family:var(--display);font-weight:600;letter-spacing:-.045em}
-.hero-byline{display:grid;gap:6px;margin-top:24px;color:#b9c8d1;font-size:12px;line-height:1.45;letter-spacing:.005em;max-width:58ch}
-.hero-byline span:first-child{color:#e7eef1}
 .intro{min-width:0}
 .credits{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(35px,4vw,58px) 0;background:var(--surface)}
 .credits-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7%;align-items:center}
@@ -740,7 +738,6 @@ footer .warm-brand-image{width:78px}
  .hero-name{width:auto}
  .paper-name span{white-space:normal}
  #paper-title{max-width:100%}
- .hero-byline{text-align:center;margin-inline:auto;font-size:11px}
  .credits h2{font-size:31px}.credits-names{font-size:14px}.lab-lockup{width:100%;justify-content:center}.affiliation-grid{gap:7px}.affiliation-card{flex:1 1 168px}
  footer .wrap>span.footer-lab{display:flex;margin-left:0}.footer-lab-logo{width:40px;height:40px}
  .result-intro{grid-template-columns:1fr;gap:18px;margin-bottom:22px}.result-context{grid-column:auto;max-width:58ch}.result-callout{border-left:0;border-top:1px solid var(--accent);padding:14px 0 0;grid-template-columns:auto 1fr;align-items:baseline}.result-callout small{grid-column:1/-1}
