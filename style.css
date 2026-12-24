@@ -161,6 +161,8 @@ footer .wrap{gap:25px}
 footer .brand{font-size:22px}
 footer .brand img{width:33px}
 footer .wrap>span{font-size:14px;color:var(--muted)}
+footer .footer-lab{display:flex;align-items:center;gap:8px;margin-left:auto;font:600 11px var(--mono);color:var(--muted);white-space:nowrap}
+footer .footer-lab-logo{width:46px;height:46px;object-fit:contain;border-radius:8px}
 footer .back{margin-left:auto;gap:10px;font-size:15px;font-weight:550}
 footer .ico{width:16px;height:16px}
 

@@ -10,6 +10,8 @@
 - Hover readout returned `WARM · Observe + pick up · 33%`
 - Axe WCAG 2A and 2AA scan returned zero violations after the interaction state was rendered
 - Dark theme at 390px retained zero horizontal overflow and zero axe violations
+- The affiliation section rendered five institution cards at desktop and stacked cleanly on mobile
+- All seven new WebP logo delivery files returned HTTP 200 from the local server
 
 ## Lighthouse mobile
 
@@ -30,5 +32,8 @@ The final run reported CLS `0`, LCP about `2.52 s`, and total blocking time belo
 - `docs/screenshots/mobile-hero.png`
 - `docs/screenshots/desktop-rmbench.png`
 - `docs/screenshots/desktop-distractors.png`
+- `docs/screenshots/desktop-affiliations.png`
+- `docs/screenshots/desktop-affiliations-dark.png`
+- `docs/screenshots/mobile-affiliations.png`
 
-The screenshots show the paper logo, benchmark switching, and the web-native distraction chart with the latest paper values.
+The screenshots show the paper logo, benchmark switching, the web-native distraction chart, and the updated affiliation row with the latest paper values.

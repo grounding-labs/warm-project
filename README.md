@@ -16,6 +16,8 @@ Open `http://127.0.0.1:4173/` in a browser. The site has no build step and uses 
 
 Numerical claims and static paper figures follow Inscrive project `16747`, file `389600`. See `docs/data-changes.md` and `data.js` for the synchronized values. Design rules are in `docs/design-tokens.md`.
 
+The WARM logo comes from the latest paper PDF. Grounding Labs uses the supplied local light and dark logo files. University seals and affiliated institution marks are recorded with their official source URLs in `assets/logos/SOURCE.txt`.
+
 ## Validation
 
 The page is intended to be checked at 360, 768, 1280, and 1440 CSS pixels. Keep `prefers-reduced-motion` enabled when checking the reduced-motion path. The repository intentionally does not include datasets, checkpoints, credentials, or runtime outputs.

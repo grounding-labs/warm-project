@@ -1,6 +1,16 @@
-Source: WARM arXiv project 16747 source archive, assets/logos/grounding_stoat_header.png and grounding_stoat_crawl.png.
-The user-provided directory C:\Users\260010004\Pictures\Grounding见地 was unavailable on this machine, so the paper-provided Grounding Labs stoat asset is used.
+Grounding Labs logo
+The delivery files `grounding-lab-light.webp` and `grounding-lab-dark.webp` are resized from the user-supplied local sources in `C:\Users\admin\OneDrive\图片\Grounding见地`.
+The preserved originals are `grounding-lab-light.png` and `grounding-lab-dark-v2.png`.
 
+Institution marks
+The following official sources were used for affiliation identification on the project page.
+- Sun Yat-sen University seal https://www.sysu.edu.cn/__local/C/8E/79/6236A91AEAFBB9F7F2C23A9F836_97F1F3B5_178FF.png?e=.png
+- Tsinghua University visual identity page https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm
+- ETH Zurich corporate design logo page https://ethz.ch/staffnet/en/service/communication/corporate-design/logo.html
+- Shenzhen Loop Area Institute homepage https://www.slai.edu.cn/en/
+- Yuling Technology homepage https://yuling.ai/
+The original downloads are retained under `institutions/source/`. Delivery WebP files are cropped only to remove empty margins and resized for the page.
 
-WARM logo: extracted from the embedded logo object on the latest Inscrive PDF, fileId 389600, SHA-256 a318b29f07eec7cde608b4313b4aa47ce4f0a640510bfb1e03e5fbe9dbaeac63. The cropped PNG and lossless WebP preserve the paper artwork and aspect ratio.
-Delivery copies `warm-paper.webp`, `warm-paper-520.webp`, `warm-paper-1024.webp` and `warm-favicon.png` are resized from the same extracted artwork. The PNG source `warm-paper.png` is retained for provenance and is not used as a page delivery asset.
+WARM logo
+The page uses the logo extracted from the latest Inscrive PDF, fileId 389600, SHA-256 `a318b29f07eec7cde608b4313b4aa47ce4f0a640510bfb1e03e5fbe9dbaeac63`.
+The cropped PNG and delivery WebP copies preserve the paper artwork and aspect ratio.
