@@ -12,7 +12,8 @@ function setTheme(dark){
   const theme=$('#theme');
   theme.innerHTML=icon(dark?'sun':'moon');
   label(theme,dark?'Switch to light mode':'Switch to dark mode');
-  $('meta[name="theme-color"]').content='#0d1120';
+  $('meta[name="theme-color"]').content=dark?'#17141f':'#fbf9f5';
+  document.dispatchEvent(new Event('themechange'));
 }
 let dark=false;
 try {dark=localStorage.getItem('warm-theme')==='dark';}catch{}
