@@ -28,12 +28,12 @@
   <link rel="preload" href="./assets/logos/warm-paper-520.webp" as="image" imagesrcset="./assets/logos/warm-paper-520.webp 520w, ./assets/logos/warm-paper-1024.webp 1024w" imagesizes="clamp(230px,31vw,375px)" fetchpriority="high">
   <link rel="preload" href="./assets/images/plate.jpg" as="image">
   <link rel="stylesheet" href="./style.css?v=7">
-  <link rel="stylesheet" href="./sections.css?v=11">
+  <link rel="stylesheet" href="./sections.css?v=12">
   <script defer src="./data.js?v=1"></script>
   <script defer src="./app.js?v=6"></script>
-  <script defer src="./method.js?v=2"></script>
+  <script defer src="./method.js?v=3"></script>
   <script defer src="./results.js?v=12"></script>
-  <script defer src="./exhibits.js?v=10"></script>
+  <script defer src="./exhibits.js?v=12"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
@@ -234,7 +234,7 @@
             <button class="text-link" id="see-figure" aria-label="Enlarge diagram"><svg class="ico"><use href="#expand"/></svg><span>Enlarge</span></button>
           </div>
           <figure class="original" id="original">
-            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg?v=2" width="486" height="267" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
+            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img class="method-fig" data-tab="architecture" loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg?v=2" width="486" height="267" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><img class="method-fig" data-tab="overview" hidden loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='278'%3E%3C/svg%3E" data-vector-src="assets/images/vector/overview.svg?v=2" width="486" height="278" alt="Experience reuse in a world action model overview figure."><img class="method-fig method-fig--compact" data-tab="read_mask" hidden loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='246' height='174'%3E%3C/svg%3E" data-vector-src="assets/images/vector/read_mask.svg?v=2" width="246" height="174" alt="Attention mask comparing the first read of the current episode with the second read adding the selected event."><svg class="lens-svg" viewBox="0 0 486 267" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="arch-veil-mask"><rect width="486" height="267" fill="#fff"/><rect id="lens-hole-1" x="1.5" y="1.5" width="185" height="184" rx="6" fill="#000"/><rect id="lens-hole-2" x="346.5" y="93" width="66.8" height="37.2" rx="7" fill="#000" opacity="0"/></mask><marker id="lens-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1 1.5L9 5L1 8.5L2.8 5Z" fill="#be4265"/></marker></defs><rect class="lens-veil" width="486" height="267" mask="url(#arch-veil-mask)"/><path id="lens-link" class="lens-link" d="M 188 208 C 254 208, 304 146, 343 114" marker-end="url(#lens-arr)"/><rect id="lens-frame-1" class="lens-frame" x="1.5" y="1.5" width="185" height="184" rx="6"/><rect id="lens-frame-2" class="lens-frame lens-frame--secondary" x="346.5" y="93" width="66.8" height="37.2" rx="7"/></svg></span></button>
             <figcaption>
               <span id="figure-note" aria-live="polite" aria-atomic="true"></span>
               <span id="guide-actions">

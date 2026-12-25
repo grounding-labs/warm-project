@@ -159,25 +159,33 @@
     gate:['Figure C.2a','Gate by proposal applicability'],
     adaptive:['Figure C.2b','Learned versus constant utility']
   };
-  // Percentages refer to the original four labeled regions of Figure 2.
+  // Percentages refer to the original four labeled regions of Figure 2 (viewBox 486x267).
+  // Step 4 ("Keep the history") also spotlights the Shared gate pill in panel (c).
   const tour=[
-    ['Find useful motions',0,0,38.5,69.5,
-     'The pickup tells WARM which plate to aim for. Alongside 24 visual neighbors, it retrieves eight events using both appearance and the change each action produced.'],
-    ['Predict the outcome',39.4,0,21.9,69.5,
-     'WARM adapts each motion to the current pose. It checks whether the predicted change matches the original goal, even when a reach looks right.'],
-    ['Decide how much to reuse',62,0,38,69.5,
-     'A single gate controls two paths into the action model. A useful proposal can guide both the initial sample and the context used to refine it.'],
-    ['Keep the history',0,69.5,38.5,25.2,
-     'If the gate closes, generation starts from noise. The robot can still use the pickup it saw earlier to identify the correct plate.'],
-    ['Act and observe',39.3,69.5,60.7,25.2,
-     'Only the first few commands are executed. The new observation and the executed motion enter the history before the next search.']
+    ['Find useful motions',0.3,0.5,38.2,69.0,
+     'The pickup tells WARM which plate to aim for. Alongside 24 visual neighbors, it retrieves eight events using both appearance and the change each action produced.',false],
+    ['Predict the outcome',39.4,0.5,21.9,69.0,
+     'WARM adapts each motion to the current pose. It checks whether the predicted change matches the original goal, even when a reach looks right.',false],
+    ['Decide how much to reuse',62.0,0.5,37.7,69.0,
+     'A single gate controls two paths into the action model. A useful proposal can guide both the initial sample and the context used to refine it.',false],
+    ['Keep the history',0.3,69.5,38.2,25.2,
+     'When the shared gate in (c) closes (g_t = 0), generation starts from Gaussian noise while the robot still relies on its factual episode history.',true],
+    ['Act and observe',39.3,69.5,60.4,25.2,
+     'Only the first few commands are executed. The new observation and the executed motion enter the history before the next search.',false]
   ];
   const guide=$('#guide'),guideBox=$('#guide-actions'),guideNext=$('#guide-next'),guideStop=$('#guide-stop');
-  const lens=$('.lens'),note=$('#figure-note'),normal=()=>figures.architecture;
+  const lensSvg=$('.lens-svg'),hole1=$('#lens-hole-1'),frame1=$('#lens-frame-1');
+  const note=$('#figure-note'),normal=()=>figures.architecture;
   const tourStepMs=3200;
   let point=-1,running=false,userPausedGuide=false,handle=0,inView=false;
   function describe(part,body){
     note.innerHTML=`<b>${part}</b><span>${body}</span>`;
+  }
+  function setSvgBox(el,xPct,yPct,wPct,hPct){
+    if(!el)return;
+    const x=(xPct*4.86).toFixed(2),y=(yPct*2.67).toFixed(2),w=(wPct*4.86).toFixed(2),h=(hPct*2.67).toFixed(2);
+    el.setAttribute('x',x);el.setAttribute('y',y);el.setAttribute('width',w);el.setAttribute('height',h);
+    el.style.x=x+'px';el.style.y=y+'px';el.style.width=w+'px';el.style.height=h+'px';
   }
   function timerForGuide(){
     clearTimeout(handle);
@@ -196,14 +204,16 @@
   }
   function focusPart(i){
     point=i;
-    const [title,x,y,w,h,body]=tour[i];
-    Object.assign(lens.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
-    lens.classList.add('on');
+    const [title,x,y,w,h,body,dual]=tour[i];
+    setSvgBox(hole1,x,y,w,h);
+    setSvgBox(frame1,x,y,w,h);
+    lensSvg.classList.add('on');
+    lensSvg.classList.toggle('dual',Boolean(dual));
     describe((i+1)+' / '+tour.length+' · '+title,body);
     guideState();
   }
   function finishGuide(){
-    point=-1;running=false;lens.classList.remove('on');
+    point=-1;running=false;lensSvg.classList.remove('on','dual');
     describe(normal()[0],normal()[2]);guideState();
   }
   function maybeAutoStartGuide(){
@@ -232,21 +242,27 @@
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeAutoStartGuide();else timerForGuide();});
   reduced.addEventListener('change',()=>{if(reduced.matches){running=false;timerForGuide();}else maybeAutoStartGuide();});
 
-  let figKey='architecture',firstInline=true;
+  let figKey='architecture',methodPrimed=false;
   const vectorFigureNames={architecture:'architecture',overview:'overview',read_mask:'read_mask',physical_scenarios:'physical_scenarios',real_world:'real_world',real_world_sequences:'real_world'};
   const figureSource=key=>vectorFigureNames[key]?`assets/images/vector/${vectorFigureNames[key]}.svg?v=2`:'assets/images/'+key+'.webp'+(key==='overview'?'?v=5':'');
-  const inlineFigureSource={
-    architecture:{src:'assets/images/vector/architecture.svg?v=2'},
-    overview:{src:'assets/images/vector/overview.svg?v=2'},
-    read_mask:{src:'assets/images/vector/read_mask.svg?v=2'}
-  };
-  function setInlineFigureSource(img,key){
-    const source=inlineFigureSource[key]||{src:figureSource(key)};
-    img.loading='eager';
-    img.src=source.src;
+  const methodImgs=Object.fromEntries($$('#diagram-image .method-fig').map(im=>[im.dataset.tab,im]));
+  function loadMethodImg(key){
+    const img=methodImgs[key];
+    if(!img||img.dataset.vectorLoaded)return;
     img.dataset.vectorLoaded='true';
-    if(source.srcset){img.srcset=source.srcset;img.sizes=source.sizes||'';}
-    else{img.removeAttribute('srcset');img.removeAttribute('sizes');}
+    img.loading='eager';
+    img.src=img.dataset.vectorSrc||figureSource(key);
+    img.decode?.().catch(()=>{});
+  }
+  function primeAllMethodTabs(){
+    if(methodPrimed)return;
+    methodPrimed=true;
+    loadMethodImg('architecture');
+    // Preload and decode Overview & Attention immediately behind Architecture so switching tabs is instant (0ms)
+    window.setTimeout(()=>{
+      loadMethodImg('read_mask');
+      loadMethodImg('overview');
+    },180);
   }
   function showFig(key,src){
     const dest=zoomArea.querySelector('img'),info=figures[key];
@@ -257,15 +273,15 @@
   function inlineFig(key){
     finishGuide();guideBox.hidden=key!=='architecture';figKey=key;
     $$('#model-tabs button').forEach(b=>selected(b,key===b.dataset.figure));
-    const img=$('#diagram-image img'),info=figures[key];
-    const skipInitialArchitecture=firstInline&&key==='architecture'&&!img.dataset.vectorLoaded;
-    if(!skipInitialArchitecture)setInlineFigureSource(img,key);
-    img.dataset.active=key;
-    firstInline=false;
-    img.alt=info[2];
+    loadMethodImg(key);
+    for(const [tab,img] of Object.entries(methodImgs)){
+      img.hidden=tab!==key;
+    }
+    const activeImg=methodImgs[key];
+    const info=figures[key];
     describe(info[0],info[2]);
     if(key==='architecture')maybeAutoStartGuide();
-    if(!reduced.matches)img.animate([{opacity:.2},{opacity:1}],{duration:340,easing:'ease-out'});
+    if(activeImg&&!reduced.matches)activeImg.animate([{opacity:.35},{opacity:1}],{duration:180,easing:'ease-out'});
   }
   $$('#model-tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.figure==='architecture')userPausedGuide=false;inlineFig(b.dataset.figure);});
   $$('details').forEach(details=>details.addEventListener('toggle',()=>{
@@ -283,13 +299,12 @@
   addEventListener('resize',primeVectorImages);
   const methodLoader=new IntersectionObserver(entries=>{
     if(entries.some(entry=>entry.isIntersecting)){
-      const img=$('#diagram-image img');
-      setInlineFigureSource(img,figKey);
-      img.dataset.active=figKey;
+      primeAllMethodTabs();
       methodLoader.disconnect();
     }
-  },{rootMargin:'1400px 0px'});
+  },{rootMargin:'1600px 0px'});
   methodLoader.observe($('#original'));
+  window.setTimeout(primeAllMethodTabs,800);
   $('#see-figure').onclick=$('#diagram-image').onclick=()=>showFig(figKey);
   document.addEventListener('click',e=>{
     const fig=e.target.closest('[data-fig]');if(fig)showFig(fig.dataset.fig,fig.closest('.plots')?fig.querySelector('img')?.src:null);

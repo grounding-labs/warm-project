@@ -9,7 +9,7 @@
     {title:'Control reuse',name:'Gate and refine',body:'Even the best candidate can be a poor fit. One gate controls how much it shapes the starting sample and each step of refinement. WARM keeps its own history, executes a few commands and replans.'}
   ];
   let current=0, origin=2, closed=false,auto=!reduced.matches,visible=false;
-  const stage=$('#stage'),diagram=$('#diagram'), buttons=[], duration=9400;
+  const stage=$('#stage'),diagram=$('#diagram'), buttons=[], duration=4500;
   const svgHead=`<defs>
    <linearGradient id="wood" x1="0.1" y1="0" x2="0.7" y2="1"><stop stop-color="#f1e6d7"/><stop offset="1" stop-color="#ddc6ab"/></linearGradient>
    <linearGradient id="clay" x1=".15" x2=".4" y1="0" y2="1"><stop stop-color="#e3ded4"/><stop offset="1" stop-color="#fffefa"/></linearGradient>
@@ -40,7 +40,7 @@
     let paths='',fruit=put('fruit',type==='past'?dest:center),ring=true;
     if(type==='now'){
       const dx=dest[0]-126,dy=dest[1]-67;
-      fruit=`<g>${fruit}<animateTransform attributeName="transform" type="translate" begin="0s" dur="2.1s" fill="freeze" calcMode="spline" keyTimes="0;0.23;1" keySplines="0 0 1 1;.33 .05 .25 1" values="${dx} ${dy};${dx} ${dy};0 0"/></g>`;
+      fruit=`<g>${fruit}<animateTransform attributeName="transform" type="translate" begin="0s" dur="1.6s" fill="freeze" calcMode="spline" keyTimes="0;0.23;1" keySplines="0 0 1 1;.33 .05 .25 1" values="${dx} ${dy};${dx} ${dy};0 0"/></g>`;
       ring=false;
     }
     if(type==='goal'||type==='rank'||type==='finish'){
@@ -54,7 +54,7 @@
     }
     if(type==='finish'&&!closed){
       const d=pathTo(origin);
-      fruit=`<g>${put('fruit',[0,0])}${put('grip',[0,-19])}<animateMotion dur="5.2s" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.18;.73;1" calcMode="linear"/></g>`;
+      fruit=`<g>${put('fruit',[0,0])}${put('grip',[0,-19])}<animateMotion dur="3.4s" repeatCount="indefinite" path="${d}" keyPoints="0;0;1;1" keyTimes="0;.15;.75;1" calcMode="linear"/></g>`;
     }
     return `<g transform="translate(${x} ${y}) scale(${scale})"><rect width="252" height="200" rx="19" fill="url(#wood)"/><rect width="252" height="200" rx="19" fill="url(#grain)"/>
     ${plates.map(p=>put('dish',p)).join('')}

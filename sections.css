@@ -513,10 +513,18 @@ thead th{background:var(--faint);font-size:13.5px;font-weight:520;line-height:1.
 
 /* Optional guided reading of the original figure */
 #diagram-image .figure-art{position:relative;display:block;overflow:hidden;margin:auto;max-width:1055px;isolation:isolate}
-#diagram-image:has([data-active=architecture]) .figure-art{max-width:1055px}
-#diagram-image img[data-active=architecture]{width:100%;aspect-ratio:auto;max-height:none;height:auto}
-.lens{position:absolute;border:2px solid var(--accent);box-shadow:0 0 0 1600px #f8faffcc;border-radius:9px;opacity:0;transition:opacity .22s,left .42s var(--easing),top .42s var(--easing),width .42s var(--easing),height .42s var(--easing)}
-.lens.on{opacity:1}
+#diagram-image .method-fig{width:100%;aspect-ratio:auto;max-height:none;height:auto}
+#diagram-image .method-fig--compact{max-width:680px;margin-inline:auto}
+.lens-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .24s ease}
+.lens-svg.on{opacity:1}
+.lens-veil{fill:#fbf9f5cc}
+.lens-frame{fill:none;stroke:#6a48a0;stroke-width:1.8;transition:x .42s var(--easing),y .42s var(--easing),width .42s var(--easing),height .42s var(--easing),stroke .24s ease,opacity .26s ease}
+#lens-hole-1{transition:x .42s var(--easing),y .42s var(--easing),width .42s var(--easing),height .42s var(--easing)}
+#lens-hole-2{transition:opacity .28s ease}
+.lens-frame--secondary{stroke:#be4265;stroke-width:2.1;opacity:0;filter:drop-shadow(0 0 4px #be426555)}
+.lens-link{fill:none;stroke:#be4265;stroke-width:1.65;stroke-dasharray:4.5 3.5;stroke-linecap:round;opacity:0;transition:opacity .28s ease}
+.lens-svg.dual #lens-hole-2,.lens-svg.dual .lens-frame--secondary,.lens-svg.dual .lens-link{opacity:1}
+.lens-svg.dual #lens-frame-1{stroke:#be4265}
 #original figcaption{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:106px;padding:19px clamp(16px,2vw,29px);border-top:1px solid var(--line)}
 #figure-note{padding:0;display:block;border:0}
 #figure-note b{display:block;font:570 12px var(--mono);text-transform:uppercase;letter-spacing:.045em;color:var(--rust);margin-bottom:5px;white-space:normal}
