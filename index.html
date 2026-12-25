@@ -23,16 +23,17 @@
   <meta name="twitter:image:alt" content="WARM paper logo with an effect-aware memory tagline.">
   <meta property="og:site_name" content="WARM project">
   <link rel="canonical" href="https://grounding-labs.github.io/warm-project/">
-  <link rel="icon" href="./assets/logos/warm-r-favicon.png?v=2" type="image/png">
+  <link rel="icon" href="./assets/logos/warm-r-favicon.png?v=3" type="image/png">
   <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/logos/warm-paper-520.webp" as="image" imagesrcset="./assets/logos/warm-paper-520.webp 520w, ./assets/logos/warm-paper-1024.webp 1024w" imagesizes="clamp(230px,31vw,375px)" fetchpriority="high">
-  <link rel="stylesheet" href="./style.css?v=6">
-  <link rel="stylesheet" href="./sections.css?v=10">
+  <link rel="preload" href="./assets/images/plate.jpg" as="image">
+  <link rel="stylesheet" href="./style.css?v=7">
+  <link rel="stylesheet" href="./sections.css?v=11">
   <script defer src="./data.js?v=1"></script>
-  <script defer src="./app.js?v=5"></script>
+  <script defer src="./app.js?v=6"></script>
   <script defer src="./method.js?v=2"></script>
   <script defer src="./results.js?v=12"></script>
-  <script defer src="./exhibits.js?v=9"></script>
+  <script defer src="./exhibits.js?v=10"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
@@ -51,6 +52,8 @@
       <symbol id="reset" viewBox="0 0 24 24"><path d="M5 6v5h5M5 11a7.6 7.6 0 1 1 1.6 6"/></symbol>
       <symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
       <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="doc-paper" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="code-gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
     </defs>
   </svg>
   <a class="skip" href="#demos">Skip to demonstrations</a>
@@ -86,6 +89,18 @@
             <button class="primary" id="watch"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>Watch reel<span class="runtime">0:45</span></button>
             <a class="secondary" href="#method">Explore method<svg aria-hidden="true" class="ico down"><use href="#arrow"/></svg></a>
           </div>
+          <div class="hero-links" aria-label="Paper and code resources">
+            <a class="resource-pill resource-pill--paper" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer" data-placeholder="true" title="arXiv preprint (placeholder link)">
+              <svg class="ico" aria-hidden="true"><use href="#doc-paper"/></svg>
+              <span>Paper (arXiv)</span>
+              <svg class="ico ext" aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+            <a class="resource-pill resource-pill--code" href="https://github.com/grounding-labs/WARM" target="_blank" rel="noopener noreferrer" title="WARM source code on GitHub">
+              <svg class="ico" aria-hidden="true"><use href="#code-gh"/></svg>
+              <span>Code</span>
+              <svg class="ico ext" aria-hidden="true"><use href="#diagonal"/></svg>
+            </a>
+          </div>
         </div>
         <div class="cinema" aria-label="Real robot highlight reel" role="group">
           <div class="movie">
@@ -116,35 +131,39 @@
     <section class="credits" aria-label="Authors and institutional affiliations">
     <div class="wrap credits-inner">
       <div class="credits-copy">
-        <p class="credits-names"><b>Wenzhan Li</b><sup>1,2,*†</sup> &middot; Haomin Zuo<sup>1,*</sup> &middot; Zijie Zheng<sup>3</sup> &middot; Zijian Liang<sup>3,4</sup> &middot; Zhanhong Tan<sup>4</sup> &middot; Yujie Chen<sup>5</sup> &middot; Ruimao Zhang<sup>1</sup> &middot; Yulan Guo<sup>1,#</sup></p>
+        <p class="credits-names"><span class="author-name"><b>Wenzhan Li</b><sup>1,2,*†</sup></span> &middot; <span class="author-name">Haomin Zuo<sup>1,*</sup></span> &middot; <span class="author-name">Zijie Zheng<sup>3</sup></span> &middot; <span class="author-name">Zijian Liang<sup>3,4</sup></span> &middot; <span class="author-name">Zhanhong Tan<sup>4</sup></span> &middot; <span class="author-name">Yujie Chen<sup>5</sup></span> &middot; <span class="author-name">Ruimao Zhang<sup>1</sup></span> &middot; <span class="author-name">Yulan Guo<sup>1,#</sup></span></p>
         <p class="credits-affiliations"><sup>1</sup> Sun Yat-sen University &middot; <sup>2</sup> Shenzhen Loop Area Institute &middot; <sup>3</sup> Yuling Technology &middot; <sup>4</sup> Tsinghua University &middot; <sup>5</sup> ETH Zurich</p>
         <p class="credits-note">* Equal contribution &middot; † Project leader &middot; # Corresponding author</p>
-        <div class="affiliation-strip" aria-label="Institutional affiliations">
-          <div class="affiliation-grid">
-            <a class="affiliation-card" href="https://www.sysu.edu.cn/" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/institutions/sun-yat-sen-seal.webp" alt="Sun Yat-sen University seal" width="24" height="24" loading="lazy">
-              <span>Sun Yat-sen University</span>
-            </a>
-            <a class="affiliation-card affiliation-card--slai" href="https://www.slai.edu.cn/en/" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/institutions/shenzhen-loop-area-mark.webp" alt="Shenzhen Loop Area Institute mark" width="22" height="22" loading="lazy">
-              <span>Shenzhen Loop Area Institute</span>
-            </a>
-            <a class="affiliation-card affiliation-card--yuling" href="https://yuling.ai/" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/institutions/yuling-wordmark.webp" alt="Yuling Technology logo" width="60" height="11" loading="lazy">
-              <span>Yuling Technology</span>
-            </a>
-            <a class="affiliation-card" href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/institutions/tsinghua-seal.webp" alt="Tsinghua University seal" width="24" height="24" loading="lazy">
-              <span>Tsinghua University</span>
-            </a>
-            <a class="affiliation-card affiliation-card--eth" href="https://ethz.ch/" target="_blank" rel="noopener noreferrer">
-              <img src="assets/logos/institutions/eth-zurich-wordmark.webp" alt="ETH Zurich logo" width="56" height="12" loading="lazy">
-              <span>ETH Zurich</span>
-            </a>
-          </div>
+      </div>
+      <div class="credits-marks" aria-label="Grounding Labs and institutional affiliations">
+        <div class="lab-lockup" title="Grounding Labs">
+          <img class="lab-img lab-img--light" src="assets/logos/grounding-lab-light.webp?v=2" alt="Grounding Labs" width="54" height="54">
+          <img class="lab-img lab-img--dark" src="assets/logos/grounding-lab-dark.webp?v=2" alt="Grounding Labs" width="54" height="54">
+        </div>
+        <i class="credits-sep" aria-hidden="true"></i>
+        <div class="affiliation-grid">
+          <a class="affiliation-card" href="https://www.sysu.edu.cn/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/logos/institutions/sun-yat-sen-seal.webp" alt="Sun Yat-sen University seal" width="22" height="22" loading="lazy" decoding="async">
+            <span>Sun Yat-sen University</span>
+          </a>
+          <a class="affiliation-card affiliation-card--slai" href="https://www.slai.edu.cn/en/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/logos/institutions/shenzhen-loop-area-mark.webp" alt="Shenzhen Loop Area Institute mark" width="20" height="20" loading="lazy" decoding="async">
+            <span>Shenzhen Loop Area Institute</span>
+          </a>
+          <a class="affiliation-card affiliation-card--yuling" href="https://yuling.ai/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/logos/institutions/yuling-wordmark.webp" alt="Yuling Technology logo" width="56" height="10" loading="lazy" decoding="async">
+            <span>Yuling Technology</span>
+          </a>
+          <a class="affiliation-card" href="https://www.tsinghua.edu.cn/en/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/logos/institutions/tsinghua-seal.webp" alt="Tsinghua University seal" width="22" height="22" loading="lazy" decoding="async">
+            <span>Tsinghua University</span>
+          </a>
+          <a class="affiliation-card affiliation-card--eth" href="https://ethz.ch/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/logos/institutions/eth-zurich-wordmark.webp" alt="ETH Zurich logo" width="54" height="11" loading="lazy" decoding="async">
+            <span>ETH Zurich</span>
+          </a>
         </div>
       </div>
-      <div class="lab-lockup"><img src="assets/logos/grounding-lab-light.webp" alt="Grounding Labs" width="84" height="84" loading="lazy"></div>
     </div>
   </section>
   <section class="block demos" id="demos" aria-labelledby="demo-title">
@@ -192,7 +211,7 @@
               <p>A demonstration of putting a banana in a box can teach the robot how to pick it up. In Return to Plate, the current episode supplies a different destination.</p>
               <p>Each row pairs an execution with a recalled event from another task. Read the two timelines independently. The underlines mark the frames shown in the wrist close-ups.</p>
             </div>
-            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure C.3"><img loading="lazy" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/vector/physical_scenarios.svg" width="486" height="390"></button>
+            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure C.3"><img loading="lazy" decoding="async" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/vector/physical_scenarios.svg?v=2" width="486" height="390"></button>
           </div>
         </details>
       </div>
@@ -215,7 +234,7 @@
             <button class="text-link" id="see-figure" aria-label="Enlarge diagram"><svg class="ico"><use href="#expand"/></svg><span>Enlarge</span></button>
           </div>
           <figure class="original" id="original">
-            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg" width="486" height="267" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
+            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg?v=2" width="486" height="267" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><span class="lens" aria-hidden="true"></span></span></button>
             <figcaption>
               <span id="figure-note" aria-live="polite" aria-atomic="true"></span>
               <span id="guide-actions">
@@ -259,7 +278,7 @@
         <div class="score-sheet" id="breakdown"></div>
         <figure class="paper-result-figure">
           <div class="figure-toolbar"><span><b>Figure 4</b> Simulation and physical execution sequences</span><button class="text-link zoomable-trigger" data-fig="real_world_sequences" aria-label="Open Figure 4 execution sequences"><svg class="ico"><use href="#expand"/></svg>Open sequence figure</button></div>
-          <button class="zoomable" data-fig="real_world_sequences" aria-label="Enlarge Figure 4 simulation and real robot execution sequences"><img src="assets/images/vector/real_world.svg" alt="Simulation and real-robot execution sequences with retrieved-event context and wrist close-ups." width="486" height="281" loading="lazy"></button>
+          <button class="zoomable" data-fig="real_world_sequences" aria-label="Enlarge Figure 4 simulation and real robot execution sequences"><img src="assets/images/vector/real_world.svg?v=2" alt="Simulation and real-robot execution sequences with retrieved-event context and wrist close-ups." width="486" height="281" loading="lazy" decoding="async"></button>
           <figcaption>Only the simulation and physical execution sequences remain here. The success totals are presented once in the screen-native chart above.</figcaption>
         </figure>
       </div>
@@ -286,7 +305,7 @@
     </section>
 
   </main>
-  <footer><div class="wrap"><a class="brand" href="#overview" aria-label="WARM"><img class="warm-brand-image" src="assets/logos/warm-paper-520.webp" srcset="assets/logos/warm-paper-520.webp 520w, assets/logos/warm-paper-1024.webp 1024w" sizes="78px" alt="WARM" width="2116" height="669"></a><span>World&ndash;Action&ndash;Retrospection Model</span><span class="footer-lab"><img class="footer-lab-logo" src="assets/logos/grounding-lab-light.webp" alt="Grounding Labs logo" width="46" height="46" loading="lazy"><span>Grounding Labs</span></span>
+  <footer><div class="wrap"><a class="brand" href="#overview" aria-label="WARM"><img class="warm-brand-image" src="assets/logos/warm-paper-520.webp" srcset="assets/logos/warm-paper-520.webp 520w, assets/logos/warm-paper-1024.webp 1024w" sizes="78px" alt="WARM" width="2116" height="669"></a><span>World&ndash;Action&ndash;Retrospection Model</span><span class="footer-lab"><img class="footer-lab-logo lab-img--light" src="assets/logos/grounding-lab-light.webp?v=2" alt="Grounding Labs logo" width="46" height="46" loading="lazy"><img class="footer-lab-logo lab-img--dark" src="assets/logos/grounding-lab-dark.webp?v=2" alt="Grounding Labs logo" width="46" height="46" loading="lazy"><span>Grounding Labs</span></span>
     <a href="#overview" class="back"><span>Back to top</span><svg class="ico up"><use href="#arrow"/></svg></a></div>
   </footer>
   <dialog id="player" aria-labelledby="clip-title">
@@ -318,7 +337,7 @@
       <button id="magnify" class="text-link"><svg class="ico"><use href="#expand"/></svg><span>Zoom in</span></button>
       <button class="round outline" data-dismiss aria-label="Close diagram"><svg class="ico"><use href="#close"/></svg></button>
     </div>
-    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg"></div>
+    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg?v=2"></div>
   </dialog>
   <noscript>Enable JavaScript to use the video player and the interactive figures.</noscript>
 </body>

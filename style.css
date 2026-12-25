@@ -170,7 +170,6 @@ footer .ico{width:16px;height:16px}
 #mast{background:var(--header);color:var(--ink)}
 footer{background:linear-gradient(118deg,#f5f0fc,#f2f8f5);color:var(--ink)}
 :root[data-theme=dark] footer{background:linear-gradient(118deg,#1c1728,#1a2324)}
-:root[data-theme=dark] footer .footer-lab-logo{content:url('assets/logos/grounding-lab-dark.webp')}
 #mast .brand{letter-spacing:-.045em;font-weight:760}
 .hero{
  position:relative;color:var(--ink);
@@ -207,6 +206,14 @@ footer{background:linear-gradient(118deg,#f5f0fc,#f2f8f5);color:var(--ink)}
 :root[data-theme=dark] .primary:hover{background:#d4b8fc;border-color:#d4b8fc}
 .secondary{color:var(--ink);background:var(--surface);border:1.5px dashed color-mix(in srgb,var(--accent) 46%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 12%,transparent)}
 .secondary:hover{background:var(--light);border-style:solid;border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:13px}
+.resource-pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:580;letter-spacing:-.01em;color:var(--ink);background:color-mix(in srgb,var(--surface) 88%,transparent);border:1.5px solid var(--line);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 10%,transparent);white-space:nowrap}
+.resource-pill .ico{width:15px;height:15px}
+.resource-pill .ico.ext{width:12px;height:12px;color:var(--soft);margin-left:1px;transition:transform .22s var(--easing),color .22s}
+.resource-pill--paper .ico:first-child{color:var(--coral)}
+.resource-pill--code .ico:first-child{color:var(--ink)}
+.resource-pill:hover{border-color:var(--accent);background:var(--light);color:var(--accent);transform:translateY(-1.5px)}
+.resource-pill:hover .ico.ext{color:var(--accent);transform:translate(1.5px,-1.5px)}
 .cinema{position:relative;border-radius:23px;padding:7px;border:1.5px solid color-mix(in srgb,var(--accent) 26%,var(--line));box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 13%,transparent),0 24px 56px -26px #31234a3a;background:var(--surface)}
 :root[data-theme=dark] .cinema{border-color:#4c4166;box-shadow:0 5px 0 #00000045,0 24px 60px -24px #06040bc9;background:#241f32}
 .movie{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:16px;isolation:isolate;background:#1a1722}

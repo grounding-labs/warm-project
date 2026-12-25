@@ -71,11 +71,20 @@ let galleryView='ext',animated=!reduced.matches&&!dataSaver, galleryVisible=fals
 const player=$('#player'), recording=$('#recording'),figure=$('#figure');
 const blocked=()=>document.hidden||player.open||figure.open;
 const cameraSuffix=view=>view==='wrist'?'-wrist':'';
+const prefetchedVideos=new Set();
+function warmVideoLink(url){
+  if(dataSaver||prefetchedVideos.has(url))return;
+  prefetchedVideos.add(url);
+  const l=document.createElement('link');
+  l.rel='prefetch';l.as='video';l.href=url;
+  document.head.appendChild(l);
+}
 for(const [i,item] of tasks.entries()){
   const card=document.createElement('button');
   card.className='demo-card';
   card.innerHTML=`<span class="preview"><video muted playsinline loop preload="none" aria-hidden="true" disablepictureinpicture></video><span class="play-circle">${icon('play')}</span></span><span class="clip-name"></span><span class="clip-desc"></span>`;
   gallery.appendChild(card);
+  card.addEventListener('pointerenter',()=>warmVideoLink('assets/video/'+item.id+cameraSuffix(galleryView)+'.mp4'),{passive:true});
   card.onclick=()=>openVideo(i);
 }
 const previews=$$('.preview video');
@@ -110,7 +119,7 @@ function galleryCamera(view){
 }
 $$('#gallery-cameras button').forEach(b=>b.onclick=()=>galleryCamera(b.dataset.view));
 $('#motion').onclick=()=>{animated=!animated;updateMotion()};
-new IntersectionObserver(([e])=>{galleryVisible=e.isIntersecting;updateMotion()},{rootMargin:'110px'}).observe(gallery);
+new IntersectionObserver(([e])=>{galleryVisible=e.isIntersecting;updateMotion()},{rootMargin:'480px'}).observe(gallery);
 updateGalleryStrings();
 galleryCamera('ext');
 document.addEventListener('visibilitychange',updateMotion);
