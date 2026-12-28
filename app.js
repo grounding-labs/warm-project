@@ -7,6 +7,15 @@ const dataSaver = navigator.connection?.saveData;
 const selected = (el, on) => el.setAttribute('aria-pressed', String(Boolean(on)));
 function label(el, value) { el.setAttribute('aria-label',value); el.title = value; }
 
+// The website and file browser share one anonymous mirror ID.
+if (location.protocol === 'https:' && location.host === 'anonymous.4open.science') {
+  const review = location.pathname.match(/^\/w\/([A-Za-z0-9_-]+)\/(?:index\.html)?$/);
+  if (review) {
+    $('#review-code').href = '/r/' + review[1] + '/';
+    $('#review-resources').hidden = false;
+  }
+}
+
 function setTheme(dark){
   document.documentElement.dataset.theme=dark?'dark':'light';
   const theme=$('#theme');
