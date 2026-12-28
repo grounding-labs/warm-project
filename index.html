@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f5">
+  <meta name="color-scheme" content="light dark">
+  <title>WARM — Learning Which Experiences to Reuse in World Action Models</title>
+  <meta name="description" content="Watch WARM use the history of a task to choose past actions, predict their effects and decide how much to reuse. Real robot demos, an interactive method walkthrough and results.">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./assets/logos/icon.png" type="image/png">
+  <link rel="preload" href="./assets/logos/wordmark-520.webp" as="image" imagesrcset="./assets/logos/wordmark-520.webp 520w, ./assets/logos/wordmark-1024.webp 1024w" imagesizes="clamp(230px,31vw,375px)" fetchpriority="high">
+  <link rel="preload" href="./assets/images/plate.jpg" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./sections.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./method.js"></script>
+  <script defer src="./results.js"></script>
+  <script defer src="./exhibits.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="library" aria-hidden="true">
+    <defs>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5c0-1.2 1.3-1.9 2.3-1.3l12 7.5a1.5 1.5 0 0 1 0 2.6l-12 7.5A1.5 1.5 0 0 1 6 19.5z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m16 10 5-3q1-.6 1 .7v8.6q0 1.3-1 .7l-5-3"/></symbol>
+      <symbol id="focus" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14A9.3 9.3 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M5 6v5h5M5 11a7.6 7.6 0 1 1 1.6 6"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#demos">Skip to demonstrations</a>
+  <header id="mast">
+    <div class="wrap nav-shell">
+      <a class="brand" href="#overview" aria-label="WARM"><img class="model-brand-image" src="assets/logos/wordmark-520.webp" srcset="assets/logos/wordmark-520.webp 520w, assets/logos/wordmark-1024.webp 1024w" sizes="76px" alt="WARM" width="2116" height="669"></a>
+      <nav id="nav" aria-label="Project">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#demos">Demos</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#analysis">Analysis</a>
+      </nav>
+      <div class="head-tools">
+        <button id="theme" class="round" aria-label="Switch to dark mode"><svg class="ico"><use href="#moon"/></svg></button>
+        <button id="hamburger" class="round" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <svg class="ico"><use href="#menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="paper-title">
+      <canvas id="traces" aria-hidden="true"></canvas>
+      <div class="wrap hero-content">
+        <div class="intro">
+          <p class="eyebrow"><i></i> Anonymous submission</p>
+          <h1 id="paper-title"><img class="hero-logo" src="assets/logos/wordmark-520.webp" srcset="assets/logos/wordmark-520.webp 520w, assets/logos/wordmark-1024.webp 1024w, assets/logos/wordmark.webp 2116w" sizes="clamp(230px,31vw,375px)" fetchpriority="high" decoding="async" alt="WARM" width="2116" height="669">
+            <span class="paper-name"><span>Learning Which Experiences</span> <span>to Reuse in World Action Models</span></span>
+          </h1>
+          <p class="pitch">Two scenes can look the same and call for different actions. WARM uses the history of a task to predict what should change, find a useful motion and decide how much to reuse.</p>
+          <div class="actions">
+            <button class="primary" id="watch"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>Watch reel<span class="runtime">0:45</span></button>
+            <a class="secondary" href="#method">Explore method<svg aria-hidden="true" class="ico down"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="cinema" aria-label="Real robot highlight reel" role="group">
+          <div class="movie">
+      <video id="hero-film" data-src="assets/video/reel.mp4" poster="assets/images/plate.jpg" playsinline muted loop preload="none" aria-label="External camera, four real-world robot tasks at eight times speed"></video>
+            <span class="sensor"><i></i> External <span>· 8×</span></span>
+            <button id="monitor" aria-label="Open a full-size wrist view at this moment" title="Open wrist view">
+              <video id="monitor-film" data-src="assets/video/monitor.mp4" muted playsinline loop preload="none" poster="assets/images/monitor.jpg" aria-hidden="true"></video>
+              <span>Wrist <svg class="ico"><use href="#diagonal"/></svg></span>
+            </button>
+            <div class="movie-overlay">
+              <div class="reel-footer">
+                <button class="round" id="hero-motion" aria-label="Pause highlights"><svg class="ico"><use href="#pause"/></svg></button>
+                <strong id="hero-caption">Return to plate</strong>
+                <span class="timecode" id="timecode">00:00 / 00:45</span>
+                <button class="round" id="enlarge" title="Open video player" aria-label="Open video player"><svg class="ico"><use href="#expand"/></svg></button>
+              </div>
+              <div class="chapter-rail" role="group" aria-label="Jump to a task in the highlight reel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap ribbon" aria-label="Evaluation highlights">
+        <a href="#results" data-eval="0"><strong>63<span>/80</span></strong><span>Real robot<small>Successful trials</small></span><svg class="ico"><use href="#diagonal"/></svg></a>
+        <a href="#results" data-eval="1"><strong>86.6<span>%</span></strong><span>RMBench<small>9 memory tasks</small></span><svg class="ico"><use href="#diagonal"/></svg></a>
+        <a href="#results" data-eval="2"><strong>99.3<span>%</span></strong><span>LIBERO<small>40 manipulation tasks</small></span><svg class="ico"><use href="#diagonal"/></svg></a>
+      </div>
+    </section>
+    <section class="block demos" id="demos" aria-labelledby="demo-title">
+      <div class="wrap">
+        <div class="story">
+          <div class="story-copy">
+            <p class="kicker"><span>01</span> Memory in action</p>
+            <h2 id="demo-title">Which plate <br>was it?</h2>
+            <p>“Put the banana back.” In both trials the banana is now in the middle, with three empty plates around it. The instruction never names a plate.</p>
+            <p>Watch the pickup, then the return. The robot needs the earlier view to choose its destination.</p>
+          </div>
+          <div class="storyboard">
+            <div class="story-tabs" role="group" aria-label="Compare the two trials at a task stage">
+              <button data-phase="0"><span>01</span>Start</button>
+              <button data-phase="1" aria-pressed="true"><span>02</span>Center</button>
+              <button data-phase="2"><span>03</span>Return</button>
+            </div>
+            <div class="pair" data-phase="1">
+              <button class="still-shot" data-layout="wood" aria-label="Watch the full right plate trial">
+                <img alt="Trial A, the banana is in the center" src="assets/images/plate-1.jpg" width="640" height="480" loading="lazy"><i></i><span>A</span><span class="clip-open"><svg class="ico"><use href="#play"/></svg></span>
+              </button>
+              <button class="still-shot" data-layout="dark" aria-label="Watch the full front plate trial">
+                <img alt="Trial B, the banana is in the center" src="assets/images/plate-dark-1.jpg" width="640" height="480" loading="lazy"><i></i><span>B</span><span class="clip-open"><svg class="ico"><use href="#play"/></svg></span>
+              </button>
+            </div>
+            <div class="story-under"><p id="narration" aria-live="polite">Both bananas are at the center. Which plate should each return to?</p><button id="play-pair" class="text-link"><svg class="ico"><use href="#reset"/></svg>Play sequence</button></div>
+          </div>
+        </div>
+        <div class="section-bar">
+          <h3>Real-world demos</h3>
+          <div class="demo-actions">
+            <div class="switch" id="gallery-cameras" role="group" aria-label="Preview camera">
+              <button aria-pressed="true" data-view="ext"><svg class="ico"><use href="#camera"/></svg><span>External</span></button>
+              <button aria-pressed="false" data-view="wrist"><svg class="ico"><use href="#focus"/></svg><span>Wrist</span></button>
+            </div>
+            <button id="motion" class="round outline" aria-label="Pause previews"><svg class="ico"><use href="#pause"/></svg></button>
+          </div>
+        </div>
+        <div class="gallery" id="gallery"></div>
+        <div class="media-note"><span>PiPER arm · 6× previews</span><i></i><span>Open any recording to change camera or speed.</span></div>
+        <details class="fold" id="events">
+          <summary><svg class="ico"><use href="#layers"/></svg>What did the robot retrieve during these tasks?<svg class="ico"><use href="#plus"/></svg></summary>
+          <div class="recall-pair">
+            <div><p class="kicker">Figure C.3 · Real robot</p><h4>A familiar grasp can serve a different goal.</h4>
+              <p>A demonstration of putting a banana in a box can teach the robot how to pick it up. In Return to Plate, the current episode supplies a different destination.</p>
+              <p>Each row pairs an execution with a recalled event from another task. Read the two timelines independently. The underlines mark the frames shown in the wrist close-ups.</p>
+            </div>
+            <button class="zoomable" data-fig="physical_scenarios" aria-label="Enlarge Figure C.3"><img loading="lazy" decoding="async" alt="Seven execution and recall pairs on the original and black tabletops" src="assets/images/vector/physical_scenarios.svg" width="486" height="390"></button>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="method" class="block method" aria-labelledby="method-title">
+      <div class="wrap">
+        <p class="kicker"><span>02</span> Method</p>
+        <h2 id="method-title">How WARM works</h2>
+        <div class="principles">
+          <div><h3>Which actions are worth trying?</h3><p>WARM predicts what needs to change from the current episode. It uses this forecast twice, first to find past motions by their recorded effects and then to check what each motion would do in the current scene.</p></div>
+          <div><h3>How much should they guide the robot?</h3><p>Even the best match can be a poor fit. WARM learns how much to rely on the winner separately from how it ranks candidates. One gate controls both initialization and refinement while preserving the robot’s own history.</p></div>
+        </div>
+        <div class="paper-plate">
+          <div class="plate-head">
+            <div class="link-tabs" id="model-tabs" role="group" aria-label="Method figures">
+              <button data-figure="architecture" aria-pressed="true">Architecture</button>
+              <button data-figure="overview" aria-pressed="false">Overview</button>
+              <button data-figure="read_mask" aria-pressed="false">Attention</button>
+            </div>
+            <button class="text-link" id="see-figure" aria-label="Enlarge diagram"><svg class="ico"><use href="#expand"/></svg><span>Enlarge</span></button>
+          </div>
+          <figure class="original" id="original">
+            <button id="diagram-image" aria-label="Inspect the method figure"><span class="figure-art"><img class="method-fig" data-tab="architecture" loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg" width="486" height="267" alt="The world action model retrieves 32 events and predicts their effects. A shared gate controls conditioning and initialization."><img class="method-fig" data-tab="overview" hidden loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='278'%3E%3C/svg%3E" data-vector-src="assets/images/vector/overview.svg" width="486" height="278" alt="Experience reuse in a world action model overview figure."><img class="method-fig method-fig--compact" data-tab="read_mask" hidden loading="lazy" decoding="async" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='246' height='174'%3E%3C/svg%3E" data-vector-src="assets/images/vector/read_mask.svg" width="246" height="174" alt="Attention mask comparing the first read of the current episode with the second read adding the selected event."><svg class="lens-svg" viewBox="0 0 486 267" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="arch-veil-mask"><rect width="486" height="267" fill="#fff"/><rect id="lens-hole-1" x="1.5" y="1.5" width="185" height="184" rx="6" fill="#000"/><rect id="lens-hole-2" x="346.5" y="93" width="66.8" height="37.2" rx="7" fill="#000" opacity="0"/></mask><marker id="lens-arr" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1 1.5L9 5L1 8.5L2.8 5Z" fill="#be4265"/></marker></defs><rect class="lens-veil" width="486" height="267" mask="url(#arch-veil-mask)"/><path id="lens-link" class="lens-link" d="M 188 208 C 254 208, 304 146, 343 114" marker-end="url(#lens-arr)"/><rect id="lens-frame-1" class="lens-frame" x="1.5" y="1.5" width="185" height="184" rx="6"/><rect id="lens-frame-2" class="lens-frame lens-frame--secondary" x="346.5" y="93" width="66.8" height="37.2" rx="7"/></svg></span></button>
+            <figcaption>
+              <span id="figure-note" aria-live="polite" aria-atomic="true"></span>
+              <span id="guide-actions">
+                <button class="text-link" id="guide" aria-controls="diagram-image figure-note">Play guide</button>
+                <button class="round outline" id="guide-next" title="Next region" aria-label="Next region" hidden><svg class="ico"><use href="#arrow"/></svg></button>
+                <button class="round outline" id="guide-stop" title="End guide" aria-label="End guide" hidden><svg class="ico"><use href="#close"/></svg></button>
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="walk-title">
+          <h3>Trace one decision</h3>
+          <p>Change the original plate to see how the goal guides the search. At the last step, try closing the gate.</p>
+        </div>
+        <div class="walkthrough">
+          <div class="method-steps" id="steps"><p class="mobile-description" id="mobile-text"></p></div>
+          <div class="stage" id="stage" aria-label="Illustration of the return-to-plate task" role="group">
+            <div class="stage-head"><span class="stage-kicker" id="stage-name"></span>
+              <div><button class="round" id="replay-step" aria-label="Replay step"><svg class="ico"><use href="#reset"/></svg></button>
+              <button class="round" id="auto-step" aria-label="Pause walkthrough"><svg class="ico"><use href="#pause"/></svg></button></div>
+            </div>
+            <div id="diagram"></div>
+            <div class="stage-foot">
+              <div class="scene-label">Original plate</div>
+              <div class="switch plate-switch" id="plates" role="group" aria-label="Choose the original plate">
+                <button data-plate="left">Left</button><button data-plate="front">Front</button><button data-plate="right" aria-pressed="true">Right</button>
+              </div>
+              <div class="step-arrows"><button class="round outline" id="back-step" aria-label="Previous step"><svg class="ico left"><use href="#arrow"/></svg></button><button class="round outline" id="next-step" aria-label="Next step"><svg class="ico"><use href="#arrow"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="block results" aria-labelledby="result-title">
+      <div class="wrap">
+        <p class="kicker"><span>03</span> Results</p>
+        <h2 id="result-title">From simulation to the real robot</h2>
+        <p class="lead">In simulation, one policy per control interface searches a shared bank using the instruction and observations. Physical trials use task-aware retrieval on a single PiPER arm.</p>
+        <div class="metrics" id="metrics" role="group" aria-label="Choose an evaluation"></div>
+        <div id="result-panel" aria-live="polite"></div>
+        <div class="score-sheet" id="breakdown"></div>
+        <figure class="paper-result-figure">
+          <div class="figure-toolbar"><span><b>Figure 4</b> Simulation and physical execution sequences</span><button class="text-link zoomable-trigger" data-fig="real_world_sequences" aria-label="Open Figure 4 execution sequences"><svg class="ico"><use href="#expand"/></svg>Open sequence figure</button></div>
+          <button class="zoomable" data-fig="real_world_sequences" aria-label="Enlarge Figure 4 simulation and real robot execution sequences"><img src="assets/images/vector/real_world.svg" alt="Simulation and real-robot execution sequences with retrieved-event context and wrist close-ups." width="486" height="281" loading="lazy" decoding="async"></button>
+          <figcaption>Only the simulation and physical execution sequences remain here. The success totals are presented once in the screen-native chart above.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="analysis" class="block analysis-section" aria-labelledby="analysis-title">
+      <div class="wrap">
+        <p class="kicker"><span>04</span> Analysis</p>
+        <h2 id="analysis-title">What makes reuse work?</h2>
+        <p class="lead">We trained two variants independently to separate the contributions of effect-guided search and adaptive reuse. We evaluated all three policies from the same 200 starting states with an expanded bank of demonstrations.</p>
+        <div class="evidence">
+          <div id="ablation-grid"></div>
+          <div class="comparisons">
+            <div><strong>+19</strong><p>more successes than <b>Visual-R</b>, which uses visual search and predicts effects only after retrieval.</p></div>
+            <div><strong>+13</strong><p>more successes than <b>Static-R</b>, which checks eligibility and fixes the raw gate value at 0.50.</p></div>
+          </div>
+        </div>
+        <div class="deep">
+          <div class="section-bar"><h3>Inside the experiments</h3></div>
+          <div id="study-menu" class="link-tabs" role="group" aria-label="Choose a controlled experiment"></div>
+          <div id="insight" aria-live="polite"></div>
+        </div>
+        <div id="more-tables"></div>
+      </div>
+    </section>
+
+  </main>
+  <footer><div class="wrap"><a class="brand" href="#overview" aria-label="WARM"><img class="model-brand-image" src="assets/logos/wordmark-520.webp" srcset="assets/logos/wordmark-520.webp 520w, assets/logos/wordmark-1024.webp 1024w" sizes="78px" alt="WARM" width="2116" height="669"></a><span>World&ndash;Action&ndash;Retrospection Model</span>
+    <a href="#overview" class="back"><span>Back to top</span><svg class="ico up"><use href="#arrow"/></svg></a></div>
+  </footer>
+  <dialog id="player" aria-labelledby="clip-title">
+    <div class="player-shell">
+      <div class="player-head"><div><div class="player-meta" id="clip-info"></div><h2 id="clip-title"></h2></div>
+        <button class="round close" data-dismiss aria-label="Close player"><svg class="ico"><use href="#close"/></svg></button>
+      </div>
+      <div class="screen">
+        <video id="recording" muted playsinline preload="none" controls controlslist="noplaybackrate" aria-labelledby="clip-title" aria-describedby="instruction"></video>
+        <div class="chapter" id="chapter"></div>
+      </div>
+      <div class="film-tools">
+        <div class="switch" id="film-cameras" role="group" aria-label="Recording camera">
+          <button data-view="ext"><svg class="ico"><use href="#camera"/></svg><span>External</span></button>
+          <button data-view="wrist"><svg class="ico"><use href="#focus"/></svg><span>Wrist</span></button>
+        </div>
+        <div class="switch" id="surface" role="group" aria-label="Tabletop">
+          <button data-table="wood">Wood</button><button data-table="dark">Black</button>
+        </div>
+        <label id="speeds"><span>Speed</span><select id="rate" aria-label="Playback speed"></select></label>
+      </div>
+      <div class="clip-foot"><p id="instruction"></p><div><button id="prev-film" class="round" aria-label="Previous video"><svg class="ico left"><use href="#arrow"/></svg></button>
+        <button id="next-film" class="round" aria-label="Next video"><svg class="ico"><use href="#arrow"/></svg></button></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="figure" aria-labelledby="figure-title">
+    <div class="figure-head"><strong id="figure-title">WARM architecture</strong>
+      <button id="magnify" class="text-link"><svg class="ico"><use href="#expand"/></svg><span>Zoom in</span></button>
+      <button class="round outline" data-dismiss aria-label="Close diagram"><svg class="ico"><use href="#close"/></svg></button>
+    </div>
+    <div class="zoom-holder"><img alt="History guides a 32-event shortlist, action adaptation and effect comparison. A shared gate controls the flow source and the context supplied to the action model." src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='486' height='267'%3E%3C/svg%3E" data-vector-src="assets/images/vector/architecture.svg"></div>
+  </dialog>
+  <noscript>Enable JavaScript to use the video player and the interactive figures.</noscript>
+</body>
+</html>
